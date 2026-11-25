@@ -55,6 +55,14 @@
                     @Html.EditorFor(m => m.Receipt)
                 }
 
+                if (Model.ContainerReference != null)
+                {
+                    <div class="form-group">
+                        <h3 class="heading-small">@Html.DisplayNameFor(m => m.ContainerReference)</h3>
+                        <p>@Model.ContainerReference</p>
+                    </div>
+                }
+
                 if (Model.Receipt.ShipmentTypes == ShipmentType.Rejected)
                 {
                     <hr id="hrAfterReceipt" style="display:none" />

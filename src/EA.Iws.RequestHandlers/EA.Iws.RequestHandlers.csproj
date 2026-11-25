@@ -512,6 +512,7 @@
     <Compile Include="Movement\PartialReject\RecordParialOperationCompleteInternalHandler.cs" />
     <Compile Include="Movement\PartialReject\RecordPartialRejectionInternalHandler.cs" />
     <Compile Include="Movement\Reject\GetRejectionByMovementIdHandler.cs" />
+    <Compile Include="Movement\SetMovementContainerHandler.cs" />
     <Compile Include="Movement\SetMovementCommentsHandler.cs" />
     <Compile Include="Movement\SetMultipleMovementFileIdHandler.cs" />
     <Compile Include="Movement\SetMovementReceiptAndRecoveryDataHandler.cs" />

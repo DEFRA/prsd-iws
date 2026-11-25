@@ -126,6 +126,8 @@
 
         public DateTime CreatedOnDate { get; internal set; }
 
+        public string ContainerReference { get; private set; }
+
         public string Comments { get; private set; }
 
         public string StatsMarking { get; private set; }
@@ -347,6 +349,12 @@
         {
             Guard.ArgumentNotNullOrEmpty(() => comments, comments);
             Comments = comments;
+        }
+
+        public void SetContainer(string containerReference)
+        {
+            Guard.ArgumentNotNullOrEmpty(() => containerReference, containerReference);
+            ContainerReference = containerReference;
         }
 
         public void SetStatsMarking(string statsMarking)

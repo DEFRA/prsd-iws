@@ -183,6 +183,9 @@
   <data name="Shipped" xml:space="preserve">
     <value>(Shipped)</value>
   </data>
+  <data name="SummaryTableContainer" xml:space="preserve">
+    <value>Container ref</value>
+  </data>
   <data name="SummaryTableDue" xml:space="preserve">
     <value>Shipment due</value>
   </data>

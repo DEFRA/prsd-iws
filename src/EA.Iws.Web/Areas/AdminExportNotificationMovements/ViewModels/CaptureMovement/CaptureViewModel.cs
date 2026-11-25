@@ -81,6 +81,9 @@
 
         public Guid MovementId { get; set; }
 
+        [Display(Name = "ContainerReference", ResourceType = typeof(CaptureViewModelResources))]
+        public string ContainerReference { get; set; }
+
         public CaptureViewModel()
         {
             PrenotificationDate = new MaskedDateInputViewModel();
@@ -103,6 +106,8 @@
             }
 
             ShipmentNumber = data.Number;
+
+            ContainerReference = data.ContainerReference;
 
             Comments = data.Comments;
             StatsMarking = data.StatsMarking;

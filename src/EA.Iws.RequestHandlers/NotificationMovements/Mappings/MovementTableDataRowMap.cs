@@ -49,6 +49,11 @@
                 data.CompletedDate = source.CompletedReceipt.Date;
             }
 
+            if (source.ContainerReference != null)
+            {
+                data.ContainerReference = source.ContainerReference;
+            }
+
             return data;
         }
     }

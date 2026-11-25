@@ -55,7 +55,8 @@
                 NotificationUnits = shipmentInfo.Units,
                 Status = movement.Status,
                 Comments = movement.Comments,
-                StatsMarking = movement.StatsMarking
+                StatsMarking = movement.StatsMarking,
+                ContainerReference = movement.ContainerReference
             };
 
             if (movement.Receipt != null)

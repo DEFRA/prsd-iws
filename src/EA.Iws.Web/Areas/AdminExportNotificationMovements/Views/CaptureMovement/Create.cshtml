@@ -37,6 +37,13 @@
                     <hr id="hrAfterReceipt" style="display:block" />
                 }
 
+                <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.ContainerReference)">
+                    @Html.LabelFor(m => m.ContainerReference, new { @class = "form-label-bold" })
+                    @Html.Gds().TextBoxFor(m => m.ContainerReference, new { @class = "form-control-narrow govuk-input govuk-!-width-one-quarter" })
+                </div>
+
+                <hr />
+
                 @Html.EditorFor(m => m.Recovery)
 
                 if (Model.Receipt.ShipmentTypes == ShipmentType.Rejected)

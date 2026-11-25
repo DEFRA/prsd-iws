@@ -107,6 +107,9 @@
         [Range(1, int.MaxValue, ErrorMessage = null, ErrorMessageResourceName = "NumberIsInt", ErrorMessageResourceType = typeof(IndexViewModelResources))]
         public int? NewShipmentNumber { get; set; }
 
+        [Display(Name = "ContainerReference", ResourceType = typeof(IndexViewModelResources))]
+        public string ContainerReference { get; set; }
+
         public IndexViewModel()
         {
             PossibleUnits = new List<ShipmentQuantityUnits>();
@@ -162,6 +165,8 @@
             {
                 ShipmentTypes = ShipmentType.Rejected;
             }
+
+            ContainerReference = data.ContainerReference;
         }
 
         public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)

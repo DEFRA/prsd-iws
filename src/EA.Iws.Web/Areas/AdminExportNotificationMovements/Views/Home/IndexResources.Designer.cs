@@ -259,6 +259,15 @@ namespace EA.Iws.Web.Areas.AdminExportNotificationMovements.Views.Home {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Container ref.
+        /// </summary>
+        public static string SummaryTableContainer {
+            get {
+                return ResourceManager.GetString("SummaryTableContainer", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Shipment due.
         /// </summary>
         public static string SummaryTableDue {

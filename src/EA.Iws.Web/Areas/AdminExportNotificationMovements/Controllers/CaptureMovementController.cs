@@ -243,6 +243,14 @@
                     model.NotificationType == NotificationType.Disposal ? MovementAuditType.Disposed : MovementAuditType.Recovered);
             }
 
+            if (!string.IsNullOrWhiteSpace(model.ContainerReference))
+            {
+                await mediator.SendAsync(new SetMovementContainer(movementId)
+                {
+                    ContainerReference = model.ContainerReference
+                });
+            }
+
             if (model.HasComments)
             {
                 await mediator.SendAsync(new SetMovementComments(movementId)

@@ -232,7 +232,8 @@
                 ,@RejectedUnit
                 ,@IsReceived
                 ,@IsRejected
-                ,@IsPartiallyRejected",
+                ,@IsPartiallyRejected
+                ,@ContainerReference",
                 new SqlParameter("@NotificationId", data.NotificationId),
                 new SqlParameter("@MovementId", data.Id),
                 new SqlParameter("@PrenotificationDate", (object)data.PrenotificationDate ?? DBNull.Value),
@@ -255,7 +256,8 @@
                 new SqlParameter("@RejectedUnit", (object)data.RejectedUnit ?? DBNull.Value),
                 new SqlParameter("@IsReceived", data.IsReceived),
                 new SqlParameter("@IsRejected", data.IsRejected),
-                new SqlParameter("@IsPartiallyRejected", data.IsPartiallyRejected));
+                new SqlParameter("@IsPartiallyRejected", data.IsPartiallyRejected),
+                new SqlParameter("@ContainerReference", data.ContainerReference));
         }
     }
 }

@@ -186,6 +186,7 @@
                         <th scope="col" class="govuk-table__header">@Resources.SummaryTableDue</th>
                         <th scope="col" class="govuk-table__header">@Resources.SummaryTableReceived</th>
                         <th scope="col" class="govuk-table__header">@Resources.SummaryTableQuantity</th>
+                        <th scope="col" class="govuk-table__header">@Resources.SummaryTableContainer</th>
                         <th scope="col" class="govuk-table__header">@operationTitle</th>
                         <th scope="col" class="govuk-table__header">@Resources.SummaryTitleAccepted</th>
                     </tr>
@@ -201,34 +202,37 @@
                                 statusText = statusText + Resources.Shipped;
                             }
 
-                            <tr class="govuk-table__row">
-                                <td class="govuk-table__cell">
-                                    @Html.ActionLink(Model.TableData[i].Number.ToString(),
-                                    actionName: "Edit",
-                                    controllerName: "CaptureMovement",
-                                    routeValues: new { movementId = Model.TableData[i].Id },
-                                    htmlAttributes: null)
-                                </td>
-                                <td class="govuk-table__cell">@statusText</td>
-                                <td class="govuk-table__cell">
-                                    @DisplayDate(Model.TableData[i].PreNotification, Model.TableData[i].Status)
-                                </td>
-                                <td class="govuk-table__cell">
-                                    @DisplayDate(Model.TableData[i].ShipmentDate, Model.TableData[i].Status)
-                                </td>
-                                <td class="govuk-table__cell">
-                                    @DisplayDate(Model.TableData[i].Received, Model.TableData[i].Status)
-                                </td>
-                                <td class="govuk-table__cell">
-                                    @DisplayQuantity(Model.TableData[i].Quantity, Model.TableData[i].Unit, Model.TableData[i].Status)
-                                </td>
-                                <td class="govuk-table__cell">
-                                    @DisplayDate(Model.TableData[i].RecoveredOrDisposedOf, Model.TableData[i].Status)
-                                </td>
-                                <td class="govuk-table__cell">
-                                    @DisplayString(Model.TableData[i].WasShipmentAccepted.HasValue ? Model.TableData[i].WasShipmentAccepted.Value.ToString() : string.Empty, Model.TableData[i].Status)
-                                </td>
-                            </tr>
+                                        <tr class="govuk-table__row">
+                                            <td class="govuk-table__cell">
+                                                @Html.ActionLink(Model.TableData[i].Number.ToString(),
+                                                actionName: "Edit",
+                                                controllerName: "CaptureMovement",
+                                                routeValues: new { movementId = Model.TableData[i].Id },
+                                                htmlAttributes: null)
+                                            </td>
+                                            <td class="govuk-table__cell">@statusText</td>
+                                            <td class="govuk-table__cell">
+                                                @DisplayDate(Model.TableData[i].PreNotification, Model.TableData[i].Status)
+                                            </td>
+                                            <td class="govuk-table__cell">
+                                                @DisplayDate(Model.TableData[i].ShipmentDate, Model.TableData[i].Status)
+                                            </td>
+                                            <td class="govuk-table__cell">
+                                                @DisplayDate(Model.TableData[i].Received, Model.TableData[i].Status)
+                                            </td>
+                                            <td class="govuk-table__cell">
+                                                @DisplayQuantity(Model.TableData[i].Quantity, Model.TableData[i].Unit, Model.TableData[i].Status)
+                                            </td>
+                                            <td class="govuk-table__cell">
+                                                @DisplayString(Model.TableData[i].ContainerReference, Model.TableData[i].Status)
+                                            </td>
+                                            <td class="govuk-table__cell">
+                                                @DisplayDate(Model.TableData[i].RecoveredOrDisposedOf, Model.TableData[i].Status)
+                                            </td>
+                                            <td class="govuk-table__cell">
+                                                @DisplayString(Model.TableData[i].WasShipmentAccepted.HasValue ? Model.TableData[i].WasShipmentAccepted.Value.ToString() : string.Empty, Model.TableData[i].Status)
+                                            </td>
+                                        </tr>
                         }
                     }
                 </tbody>
