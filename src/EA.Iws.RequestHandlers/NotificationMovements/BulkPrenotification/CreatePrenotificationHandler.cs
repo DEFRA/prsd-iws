@@ -57,7 +57,7 @@
                     foreach (var draftMovement in draftMovements)
                     {
                         var movement = movementFactory.Create(message.NotificationId, draftMovement.ShipmentNumber,
-                            draftMovement.Date.Value);
+                            draftMovement.Date.Value, draftMovement.ContainerReference);
 
                         context.Movements.Add(movement);
 

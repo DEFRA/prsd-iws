@@ -7,6 +7,7 @@
         Quantity = 2,
         Unit = 3,
         PackagingType = 4,
-        ActualDateOfShipment = 5
+        ActualDateOfShipment = 5,
+        ContainerReference = 6
     }
 }

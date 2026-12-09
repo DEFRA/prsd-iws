@@ -32,6 +32,8 @@
 
         public DateTime? RecoveredDisposedDate { get; set; }
 
+        public string ContainerReference { get; set; }
+
         public DraftMovement()
         {
         }
@@ -42,7 +44,8 @@
             decimal quantity,
             ShipmentQuantityUnits units,
             DateTime date,
-            ICollection<DraftPackagingInfo> packagingInfos)
+            ICollection<DraftPackagingInfo> packagingInfos,
+            string containerReference)
         {
             BulkUploadId = draftMovementId;
             NotificationNumber = notificationNumber;
@@ -52,6 +55,7 @@
             Date = date;
 
             PackagingInfosCollection = packagingInfos;
+            ContainerReference = containerReference;
         }
 
         public DraftMovement(Guid draftMovementId,

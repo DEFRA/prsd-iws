@@ -27,6 +27,8 @@ namespace EA.Iws.Domain.Reports
 
         public DateTime? ActualDateOfShipment { get; protected set; }
 
+        public string ContainerReference { get; protected set; }
+
         public DateTime? ConsentFrom { get; protected set; }
 
         public DateTime? ConsentTo { get; protected set; }

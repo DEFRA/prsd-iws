@@ -19,6 +19,7 @@
             Unit = data.QuantityUnits.HasValue ? EnumHelper.GetDisplayName(data.QuantityUnits) : null;
             CompletedDate = data.CompletedDate;
             NotificationNumber = notificationNumber.Replace(" ", string.Empty);
+            ContainerReference = data.ContainerReference;
         }
 
         [DisplayName("Notification number")]
@@ -44,6 +45,8 @@
 
         [DisplayName("Recovered/Disposed")]
         public DateTime? CompletedDate { get; set; }
+
+        public string ContainerReference { get; set; }
 
         private static string GetStatusDisplay(MovementStatus status, NotificationType type)
         {

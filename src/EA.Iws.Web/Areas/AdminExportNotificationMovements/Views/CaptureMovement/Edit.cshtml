@@ -37,6 +37,14 @@
 
                 @Html.Partial("_PrenotifyReadOnly")
 
+                if (Model.ContainerReference != null)
+                {
+                    <div class="form-group">
+                        <h3 class="heading-small">@Html.DisplayNameFor(m => m.ContainerReference)</h3>
+                        <p>@Model.ContainerReference</p>
+                    </div>
+                }
+
                 <hr />
 
                 if (Model.IsReceived || Model.IsRejected || Model.IsPartiallyRejected)
@@ -53,14 +61,6 @@
                 else
                 {
                     @Html.EditorFor(m => m.Receipt)
-                }
-
-                if (Model.ContainerReference != null)
-                {
-                    <div class="form-group">
-                        <h3 class="heading-small">@Html.DisplayNameFor(m => m.ContainerReference)</h3>
-                        <p>@Model.ContainerReference</p>
-                    </div>
                 }
 
                 if (Model.Receipt.ShipmentTypes == ShipmentType.Rejected)

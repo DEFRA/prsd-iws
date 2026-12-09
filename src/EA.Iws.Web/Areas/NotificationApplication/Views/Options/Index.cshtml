@@ -270,6 +270,7 @@
                             <th>Status</th>
                             <th>Prenotified</th>
                             <th>Shipment due</th>
+                            <th>Container reference number</th>
                             <th>Received</th>
                             <th>Quantity</th>
                             <th>@operationTitle</th>
@@ -294,6 +295,9 @@
                                     </td>
                                     <td>
                                         @DisplayDate(Model.TableData[i].ShipmentDate, Model.TableData[i].Status)
+                                    </td>
+                                    <td>
+                                        @Model.TableData[i].ContainerReference
                                     </td>
                                     <td>
                                         @DisplayDate(Model.TableData[i].Received, Model.TableData[i].Status)

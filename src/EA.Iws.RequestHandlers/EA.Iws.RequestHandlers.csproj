@@ -667,6 +667,7 @@
     <Compile Include="NotificationAssessment\ObjectNotificationApplicationHandler.cs" />
     <Compile Include="NotificationAssessment\WithdrawNotificationApplicationHandler.cs" />
     <Compile Include="NotificationMovements\GetReceivedMovementsHandler.cs" />
+    <Compile Include="NotificationMovements\Mappings\ContainerReferenceDataRowMap.cs" />
     <Compile Include="NotificationMovements\Mappings\NotificationNumberDataRowMap.cs" />
     <Compile Include="NotificationMovements\Mappings\PackagingDataMap.cs" />
     <Compile Include="NotificationMovements\Mappings\PackagingTypesDataRowMap.cs" />

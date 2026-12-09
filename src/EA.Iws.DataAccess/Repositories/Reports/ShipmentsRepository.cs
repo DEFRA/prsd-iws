@@ -36,6 +36,7 @@
                     [BaselOecdCode],
                     [ShipmentNumber],
                     [ActualDateOfShipment],
+                    [ContainerReference],
                     [ConsentFrom],
                     [ConsentTo],
                     [PrenotificationDate],
@@ -76,11 +77,13 @@
                     [NotificationNumber],
                     [ShipmentNumber]";
 
-            return await context.Database.SqlQuery<Shipment>(string.Format(query, textFilter),
+            var result = await context.Database.SqlQuery<Shipment>(string.Format(query, textFilter),
                 new SqlParameter("@from", from),
                 new SqlParameter("@to", to),
                 new SqlParameter("@ca", (int)competentAuthority),
                 new SqlParameter("@dateType", dateType.ToString())).ToArrayAsync();
+
+            return result;
         }
 
         public async Task<IEnumerable<Shipment>> GetShipmentReportData(DateTime fromDate, DateTime toDate, UKCompetentAuthority competentAuthority)

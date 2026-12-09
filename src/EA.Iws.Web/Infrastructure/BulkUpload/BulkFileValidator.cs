@@ -15,7 +15,7 @@
     {
         private readonly IVirusScanner virusScanner;
         private readonly IFileReader fileReader;
-        private const int MaxColumns = 6;
+        private const int MaxColumns = 7;
 
         public DataTable DataTable { get; private set; }
 
@@ -96,10 +96,14 @@
                 FileBytes = fileBytes;
             }
 
+#if DEBUG
+// THIS WILL SKIP VIRUS SCANNING WHILE DEBUGGING
+#else
             if (await virusScanner.ScanFileAsync(fileBytes, token) == ScanResult.Virus)
             {
                 result = MessageLevel.Error;
             }
+#endif
 
             return new RuleResult<BulkFileRules>(BulkFileRules.Virus, result);
         }

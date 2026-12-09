@@ -30,6 +30,7 @@ ALTER PROCEDURE [Notification].[uspUpdateExportMovementData]
                 ,@IsReceived bit = NULL
                 ,@IsRejected bit = NULL
                 ,@IsPartiallyRejected bit = NULL
+				,@ContainerReference NVARCHAR(11) = NULL
 AS
 BEGIN
     SET NOCOUNT ON;
@@ -44,6 +45,7 @@ BEGIN
        ,[HasNoPrenotification]= ISNULL(@HasNoPrenotification, [HasNoPrenotification])
        ,[StatsMarking]        = @StatsMarking
        ,[Comments]            = @Comments
+	   ,[ContainerReference]  = ISNULL(@ContainerReference, [ContainerReference])
     WHERE [Id] = @MovementId AND [NotificationId] = @NotificationId
 
     -- ACCEPTED (Received)

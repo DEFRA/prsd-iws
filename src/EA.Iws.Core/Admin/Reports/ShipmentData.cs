@@ -43,6 +43,8 @@
 
         public DateTime? ActualDateOfShipment { get; set; }
 
+        public string ContainerReference { get; set; }
+
         public DateTime? ConsentValidFrom { get; set; }
 
         public DateTime? ConsentValidTo { get; set; }

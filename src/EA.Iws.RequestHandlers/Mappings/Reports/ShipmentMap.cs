@@ -29,6 +29,7 @@
                 TonnesQuantityReceived = GetActualTonnes(source),
                 CubicMetresQuantityReceived = GetActualCubicMetres(source),
                 ActualDateOfShipment = source.ActualDateOfShipment,
+                ContainerReference = source.ContainerReference,
                 ChemicalComposition = source.ChemicalComposition,
                 CompetentAuthorityArea = source.LocalArea,
                 ConsentValidFrom = source.ConsentFrom,
