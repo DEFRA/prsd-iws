@@ -17,8 +17,10 @@
     using TestHelpers.Helpers;
     using Xunit;
 
-    public class GetExportWorklistHandlerTests
+    public class GetExportWorklistHandlerTests : IDisposable
     {
+        private static readonly DateTime Today = new DateTime(2025, 6, 15);
+
         private readonly IExportWorklistRepository worklistRepository;
         private readonly INotificationAssessmentRepository notificationAssessmentRepository;
         private readonly INotificationApplicationRepository notificationApplicationRepository;
@@ -312,6 +314,66 @@
         }
 
         [Fact]
+        public async Task HandleAsync_DaysRemainingIsNotApplicable_WhenConsentedBeforeDecisionRequiredDateThatHasPassed()
+        {
+            var summary = CreateExportWorklistSummary(consentedDate: Today.AddDays(-20));
+
+            var daysRemaining = await GetDaysRemaining(summary, Today.AddDays(-10));
+
+            Assert.Equal("N/A", daysRemaining);
+        }
+
+        [Fact]
+        public async Task HandleAsync_DaysRemainingIsNotApplicable_WhenConsentedAndDecisionRequiredDateNotReached()
+        {
+            var summary = CreateExportWorklistSummary(consentedDate: Today.AddDays(-1));
+
+            var daysRemaining = await GetDaysRemaining(summary, Today.AddDays(5));
+
+            Assert.Equal("N/A", daysRemaining);
+        }
+
+        [Fact]
+        public async Task HandleAsync_DaysRemainingIsNotApplicable_WhenObjected()
+        {
+            var summary = CreateExportWorklistSummary(objectedDate: Today.AddDays(-20));
+
+            var daysRemaining = await GetDaysRemaining(summary, Today.AddDays(-10));
+
+            Assert.Equal("N/A", daysRemaining);
+        }
+
+        [Fact]
+        public async Task HandleAsync_DaysRemainingIsNotApplicable_WhenWithdrawn()
+        {
+            var summary = CreateExportWorklistSummary(withdrawnDate: Today.AddDays(-20));
+
+            var daysRemaining = await GetDaysRemaining(summary, Today.AddDays(-10));
+
+            Assert.Equal("N/A", daysRemaining);
+        }
+
+        [Fact]
+        public async Task HandleAsync_DaysRemainingIsOverdue_WhenNoDecisionMadeAndDecisionRequiredDateHasPassed()
+        {
+            var summary = CreateExportWorklistSummary();
+
+            var daysRemaining = await GetDaysRemaining(summary, Today.AddDays(-1));
+
+            Assert.Equal("Overdue", daysRemaining);
+        }
+
+        [Fact]
+        public async Task HandleAsync_DaysRemainingIsCountdown_WhenNoDecisionMadeAndDecisionRequiredDateNotReached()
+        {
+            var summary = CreateExportWorklistSummary();
+
+            var daysRemaining = await GetDaysRemaining(summary, Today.AddDays(5));
+
+            Assert.Equal("5", daysRemaining);
+        }
+
+        [Fact]
         public async Task HandleAsync_CalculatesWorkingDaysInAssessment_WhenDatePickedUpExists()
         {
             // Arrange
@@ -491,10 +553,18 @@
             Assert.Equal(lastCommentDate, result.Results.First().LastCommentDate);
         }
 
+        public void Dispose()
+        {
+            SystemTime.Unfreeze();
+        }
+
         private ExportWorklistSummary CreateExportWorklistSummary(
             DateTime? datePickedUp = null,
             DateTime? transmittedDate = null,
-            DateTimeOffset? lastCommentDate = null)
+            DateTimeOffset? lastCommentDate = null,
+            DateTime? consentedDate = null,
+            DateTime? objectedDate = null,
+            DateTime? withdrawnDate = null)
         {
             return ExportWorklistSummary.Load(
                 notificationId,
@@ -504,7 +574,7 @@
                 datePickedUp,
                 transmittedDate,
                 new DateTime(2024, 1, 15),
-                null,
+                consentedDate,
                 null,
                 NotificationStatus.InAssessment,
                 null,
@@ -512,8 +582,53 @@
                 lastCommentDate ?? new DateTimeOffset(2024, 1, 10, 0, 0, 0, TimeSpan.Zero),
                 "Approved",
                 null,
-                null,
-                null);
+                objectedDate,
+                withdrawnDate);
+        }
+
+        private async Task<string> GetDaysRemaining(ExportWorklistSummary summary, DateTime decisionRequiredDate)
+        {
+            SystemTime.Freeze(Today);
+
+            var internalUser = new TestableInternalUser
+            {
+                CompetentAuthority = UKCompetentAuthority.England
+            };
+            A.CallTo(() => internalUserRepository.GetByUserId(userId)).Returns(internalUser);
+
+            var queryResult = new ExportWorklistQueryResult
+            {
+                TotalCount = 1,
+                PagedRows = new[] { summary }
+            };
+
+            A.CallTo(() => worklistRepository.GetByCompetentAuthority(
+                A<UKCompetentAuthority>._,
+                A<string>._,
+                A<string>._,
+                A<NotificationStatus[]>._,
+                A<int>._,
+                A<int>._)).Returns(queryResult);
+
+            var assessment = new NotificationAssessment(summary.NotificationId);
+            var notification = new TestableNotificationApplication
+            {
+                CompetentAuthority = UKCompetentAuthority.England
+            };
+
+            ObjectInstantiator<NotificationDates>.SetProperty(
+                x => x.DecisionRequiredByDate,
+                decisionRequiredDate,
+                assessment.Dates);
+
+            A.CallTo(() => notificationAssessmentRepository.GetByNotificationId(summary.NotificationId))
+                .Returns(assessment);
+            A.CallTo(() => notificationApplicationRepository.GetById(summary.NotificationId))
+                .Returns(notification);
+
+            var result = await handler.HandleAsync(new GetExportWorklist { PageNumber = 1 });
+
+            return result.Results.Single().DaysRemaining;
         }
 
         private void SetupMocks(ExportWorklistSummary summary)

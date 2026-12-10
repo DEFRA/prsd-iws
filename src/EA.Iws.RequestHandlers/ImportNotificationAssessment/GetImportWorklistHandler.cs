@@ -15,6 +15,7 @@
     internal class GetImportWorklistHandler : IRequestHandler<GetImportWorklist, ImportWorklistResult>
     {
         private const int PageSize = 25;
+        private const string DaysRemainingNotApplicable = "N/A";
 
         private readonly IImportWorklistRepository worklistRepository;
         private readonly IImportNotificationAssessmentRepository importNotificationAssessmentRepository;
@@ -89,10 +90,15 @@
                 }
             }
 
-            // Calculate days remaining using the same logic as "Notifications requiring attention"
-            // Returns either number of days or "Overdue"
+            // Once consented there is no deadline left to count down to, so the decision required date passing
+            // must not show the notification as "Overdue".
+            // Otherwise returns either number of days or "Overdue", as for "Notifications requiring attention".
             string daysRemaining = null;
-            if (decisionRequiredDate.HasValue)
+            if (summary.ConsentedDate.HasValue)
+            {
+                daysRemaining = DaysRemainingNotApplicable;
+            }
+            else if (decisionRequiredDate.HasValue)
             {
                 daysRemaining = daysRemainingCalculator.Calculate(decisionRequiredDate.Value);
             }
