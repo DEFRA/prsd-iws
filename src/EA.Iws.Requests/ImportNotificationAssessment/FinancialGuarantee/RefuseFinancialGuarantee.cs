@@ -9,10 +9,11 @@
     {
         public string Reason { get; private set; }
 
-        public RefuseFinancialGuarantee(Guid importNotificationId, DateTime date, string reason)
+        // Parameter names must match the property names: the API rebuilds the request from JSON through this constructor.
+        public RefuseFinancialGuarantee(Guid importNotificationId, DateTime decisionDate, string reason)
         {
             Reason = reason;
-            DecisionDate = date;
+            DecisionDate = decisionDate;
             ImportNotificationId = importNotificationId;
         }
     }
