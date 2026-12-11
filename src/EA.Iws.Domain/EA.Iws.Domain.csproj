@@ -355,6 +355,8 @@
     <Compile Include="NotificationAssessment\CompleteNotification.cs" />
     <Compile Include="NotificationAssessment\Consultation.cs" />
     <Compile Include="NotificationAssessment\DecisionRequiredByCalculator.cs" />
+    <Compile Include="NotificationAssessment\AwaitingPaymentWorklistQueryResult.cs" />
+    <Compile Include="NotificationAssessment\IAwaitingPaymentWorklistRepository.cs" />
     <Compile Include="NotificationAssessment\ExportWorklistQueryResult.cs" />
     <Compile Include="NotificationAssessment\ExportWorklistSummary.cs" />
     <Compile Include="NotificationAssessment\FinancialGuaranteeDecisionRequired.cs" />

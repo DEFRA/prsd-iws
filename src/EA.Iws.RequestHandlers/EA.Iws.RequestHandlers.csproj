@@ -541,6 +541,8 @@
     <Compile Include="NotificationAssessment\GetChangeNumberOfShipmentConfrimationDataHandler.cs" />
     <Compile Include="NotificationAssessment\GetChargeDueHandler.cs" />
     <Compile Include="NotificationAssessment\GetExportNotificationTransactionsHandler.cs" />
+    <Compile Include="NotificationAssessment\GetAwaitingPaymentWorklistCountHandler.cs" />
+    <Compile Include="NotificationAssessment\GetAwaitingPaymentWorklistHandler.cs" />
     <Compile Include="NotificationAssessment\GetExportWorklistHandler.cs" />
     <Compile Include="NotificationAssessment\GetInterimStatusHandler.cs" />
     <Compile Include="NotificationAssessment\GetNotificationCommentsHandler.cs" />

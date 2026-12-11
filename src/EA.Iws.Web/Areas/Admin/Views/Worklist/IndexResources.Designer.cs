@@ -248,5 +248,167 @@ namespace EA.Iws.Web.Areas.Admin.Views.Worklist {
                 return ResourceManager.GetString("Worklist", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Awaiting Payment.
+        /// </summary>
+        public static string AwaitingPayment {
+            get {
+                return ResourceManager.GetString("AwaitingPayment", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Notifications awaiting payment.
+        /// </summary>
+        public static string AwaitingPaymentCaption {
+            get {
+                return ResourceManager.GetString("AwaitingPaymentCaption", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Notification Ref.
+        /// </summary>
+        public static string NotificationRef {
+            get {
+                return ResourceManager.GetString("NotificationRef", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Date Submitted.
+        /// </summary>
+        public static string DateSubmitted {
+            get {
+                return ResourceManager.GetString("DateSubmitted", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Notification Charge.
+        /// </summary>
+        public static string NotificationCharge {
+            get {
+                return ResourceManager.GetString("NotificationCharge", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Amount Paid.
+        /// </summary>
+        public static string AmountPaid {
+            get {
+                return ResourceManager.GetString("AmountPaid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Action.
+        /// </summary>
+        public static string Action {
+            get {
+                return ResourceManager.GetString("Action", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Finance management.
+        /// </summary>
+        public static string FinanceManagement {
+            get {
+                return ResourceManager.GetString("FinanceManagement", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to No notifications awaiting payment found..
+        /// </summary>
+        public static string NoAwaitingPaymentNotificationsFoundDescription {
+            get {
+                return ResourceManager.GetString("NoAwaitingPaymentNotificationsFoundDescription", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Enter the notification charge as an amount, like 1450 or 1450.00.
+        /// </summary>
+        public static string NotificationChargeInvalid {
+            get {
+                return ResourceManager.GetString("NotificationChargeInvalid", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Contents.
+        /// </summary>
+        public static string Contents {
+            get {
+                return ResourceManager.GetString("Contents", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Exports.
+        /// </summary>
+        public static string Exports {
+            get {
+                return ResourceManager.GetString("Exports", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Imports.
+        /// </summary>
+        public static string Imports {
+            get {
+                return ResourceManager.GetString("Imports", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Awaiting application.
+        /// </summary>
+        public static string AwaitingApplication {
+            get {
+                return ResourceManager.GetString("AwaitingApplication", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to View comments.
+        /// </summary>
+        public static string ViewComments {
+            get {
+                return ResourceManager.GetString("ViewComments", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to - -.
+        /// </summary>
+        public static string NoComment {
+            get {
+                return ResourceManager.GetString("NoComment", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to There is a problem.
+        /// </summary>
+        public static string ThereIsAProblem {
+            get {
+                return ResourceManager.GetString("ThereIsAProblem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Error:.
+        /// </summary>
+        public static string ErrorPrefix {
+            get {
+                return ResourceManager.GetString("ErrorPrefix", resourceCulture);
+            }
+        }
     }
 }

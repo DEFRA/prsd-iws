@@ -180,4 +180,58 @@
   <data name="Worklist" xml:space="preserve">
     <value>Worklist</value>
   </data>
+  <data name="AwaitingPayment" xml:space="preserve">
+    <value>Awaiting Payment</value>
+  </data>
+  <data name="AwaitingPaymentCaption" xml:space="preserve">
+    <value>Notifications awaiting payment</value>
+  </data>
+  <data name="NotificationRef" xml:space="preserve">
+    <value>Notification Ref</value>
+  </data>
+  <data name="DateSubmitted" xml:space="preserve">
+    <value>Date Submitted</value>
+  </data>
+  <data name="NotificationCharge" xml:space="preserve">
+    <value>Notification Charge</value>
+  </data>
+  <data name="AmountPaid" xml:space="preserve">
+    <value>Amount Paid</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="FinanceManagement" xml:space="preserve">
+    <value>Finance management</value>
+  </data>
+  <data name="NoAwaitingPaymentNotificationsFoundDescription" xml:space="preserve">
+    <value>No notifications awaiting payment found.</value>
+  </data>
+  <data name="NotificationChargeInvalid" xml:space="preserve">
+    <value>Enter the notification charge as an amount, like 1450 or 1450.00</value>
+  </data>
+  <data name="Contents" xml:space="preserve">
+    <value>Contents</value>
+  </data>
+  <data name="Exports" xml:space="preserve">
+    <value>Exports</value>
+  </data>
+  <data name="Imports" xml:space="preserve">
+    <value>Imports</value>
+  </data>
+  <data name="AwaitingApplication" xml:space="preserve">
+    <value>Awaiting application</value>
+  </data>
+  <data name="ViewComments" xml:space="preserve">
+    <value>View comments</value>
+  </data>
+  <data name="NoComment" xml:space="preserve">
+    <value>- -</value>
+  </data>
+  <data name="ThereIsAProblem" xml:space="preserve">
+    <value>There is a problem</value>
+  </data>
+  <data name="ErrorPrefix" xml:space="preserve">
+    <value>Error:</value>
+  </data>
 </root>
