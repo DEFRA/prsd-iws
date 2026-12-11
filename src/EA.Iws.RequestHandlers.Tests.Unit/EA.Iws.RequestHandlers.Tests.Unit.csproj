@@ -179,6 +179,7 @@
     <Compile Include="Movement\SetMultipleMovementFileIdHandlerTests.cs" />
     <Compile Include="NotificationAssessment\AddCarrierHandlerTests.cs" />
     <Compile Include="NotificationAssessment\GetAccountManagementDataHandlerTests.cs" />
+    <Compile Include="NotificationAssessment\GetAwaitingPaymentWorklistHandlerTests.cs" />
     <Compile Include="NotificationAssessment\GetExportWorklistHandlerTests.cs" />
     <Compile Include="NotificationAssessment\GetTransitStateWithEntryOrExitDataHandlerTests.cs" />
     <Compile Include="NotificationAssessment\Payment\CreateGovUkPaymentHandlerTests.cs" />
