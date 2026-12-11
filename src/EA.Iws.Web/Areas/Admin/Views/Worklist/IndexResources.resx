@@ -180,4 +180,34 @@
   <data name="Worklist" xml:space="preserve">
     <value>Worklist</value>
   </data>
+  <data name="AwaitingPayment" xml:space="preserve">
+    <value>Awaiting Payment</value>
+  </data>
+  <data name="AwaitingPaymentCaption" xml:space="preserve">
+    <value>Notifications awaiting payment</value>
+  </data>
+  <data name="NotificationRef" xml:space="preserve">
+    <value>Notification Ref</value>
+  </data>
+  <data name="DateSubmitted" xml:space="preserve">
+    <value>Date Submitted</value>
+  </data>
+  <data name="NotificationCharge" xml:space="preserve">
+    <value>Notification Charge</value>
+  </data>
+  <data name="AmountPaid" xml:space="preserve">
+    <value>Amount Paid</value>
+  </data>
+  <data name="Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="FinanceManagement" xml:space="preserve">
+    <value>Finance management</value>
+  </data>
+  <data name="NoAwaitingPaymentNotificationsFoundDescription" xml:space="preserve">
+    <value>No notifications awaiting payment found.</value>
+  </data>
+  <data name="NotificationChargeInvalid" xml:space="preserve">
+    <value>Enter the notification charge as an amount, like 1450 or 1450.00</value>
+  </data>
 </root>

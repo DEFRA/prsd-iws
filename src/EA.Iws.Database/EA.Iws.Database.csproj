@@ -63,6 +63,7 @@
     <Content Include="scripts\Everytime\03-StoredProcedures\0024-uspGetNotifications.sql" />
     <Content Include="scripts\Everytime\03-StoredProcedures\0025-uspGetExportWorklist.sql" />
     <Content Include="scripts\Everytime\03-StoredProcedures\0026-uspGetImportWorklist.sql" />
+    <Content Include="scripts\Everytime\03-StoredProcedures\0027-uspGetAwaitingPaymentWorklist.sql" />
     <Content Include="scripts\TestData\20260311-1739-create-ea-import-notifications-test-data-for-26-27.sql" />
     <Content Include="scripts\TestData\20260311-1646-create-ea-export-notifications-test-data-for-26-27.sql" />
     <Content Include="scripts\Update\0007-Support\Sprint2026\20261001-1500-Create-GovUKPaySession-Table.sql" />

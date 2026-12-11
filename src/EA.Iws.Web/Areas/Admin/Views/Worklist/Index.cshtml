@@ -82,6 +82,12 @@
         <li class="govuk-tabs__list-item worklist-fontsize @(currentTab == WorklistController.WorklistTab.Import ? "govuk-tabs__list-item--selected" : "")">
             <a class="govuk-tabs__tab" href="@Url.Action("Index", "Worklist", new { area = "Admin", tab = "import" })">Imports</a>
         </li>
+        @if (Model.ShowAwaitingPaymentTab)
+        {
+            <li class="govuk-tabs__list-item worklist-fontsize @(currentTab == WorklistController.WorklistTab.AwaitingPayment ? "govuk-tabs__list-item--selected" : "")">
+                <a class="govuk-tabs__tab" href="@Url.Action("Index", "Worklist", new { area = "Admin", tab = "awaitingpayment" })">@Resource.AwaitingPayment (@Model.AwaitingPaymentCount)</a>
+            </li>
+        }
     </ul>
 
     <!-- Export Tab -->
@@ -430,6 +436,118 @@
             }
         </div>
     }
+
+    <!-- Awaiting Payment Tab -->
+    @if (currentTab == WorklistController.WorklistTab.AwaitingPayment)
+    {
+        <div class="govuk-tabs__panel worklist-fontsize" id="awaitingpayment">
+
+            @if (Model.HasInvalidNotificationCharge)
+            {
+                <div class="govuk-error-summary" data-module="govuk-error-summary">
+                    <div role="alert">
+                        <h2 class="govuk-error-summary__title">There is a problem</h2>
+                        <div class="govuk-error-summary__body">
+                            <ul class="govuk-list govuk-error-summary__list">
+                                <li><a href="#@Html.IdFor(m => m.AwaitingPaymentFilter.NotificationCharge)">@Resource.NotificationChargeInvalid</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @using (Html.BeginForm("Index", "Worklist", new { tab = "awaitingpayment" }, FormMethod.Post, new { id = "awaitingPaymentFilterForm" }))
+            {
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="tab" value="awaitingpayment" />
+
+                <div class="grid-row">
+                    <div class="govuk-grid-column-one-quarter">
+                        <div class="govuk-form-group">
+                            @Html.LabelFor(m => m.AwaitingPaymentFilter.NotificationNumber, Resource.NotificationRef, new { @class = "govuk-label worklist-fontsize" })
+                            @Html.TextBoxFor(m => m.AwaitingPaymentFilter.NotificationNumber, new { @class = "govuk-input govuk-input--width-20 worklist-fontsize" })
+                        </div>
+                        <div class="govuk-form-group">
+                            @Html.LabelFor(m => m.AwaitingPaymentFilter.Notifier, Resource.Notifier, new { @class = "govuk-label worklist-fontsize" })
+                            @Html.TextBoxFor(m => m.AwaitingPaymentFilter.Notifier, new { @class = "govuk-input govuk-input--width-20 worklist-fontsize" })
+                        </div>
+                        <div class="govuk-form-group @(Model.HasInvalidNotificationCharge ? "govuk-form-group--error" : "")">
+                            @Html.LabelFor(m => m.AwaitingPaymentFilter.NotificationCharge, Resource.NotificationCharge, new { @class = "govuk-label worklist-fontsize" })
+                            @if (Model.HasInvalidNotificationCharge)
+                            {
+                                <p id="notification-charge-error" class="govuk-error-message worklist-fontsize">
+                                    <span class="govuk-visually-hidden">Error:</span> @Resource.NotificationChargeInvalid
+                                </p>
+                                @Html.TextBoxFor(m => m.AwaitingPaymentFilter.NotificationCharge, new { @class = "govuk-input govuk-input--width-20 govuk-input--error worklist-fontsize", aria_describedby = "notification-charge-error" })
+                            }
+                            else
+                            {
+                                @Html.TextBoxFor(m => m.AwaitingPaymentFilter.NotificationCharge, new { @class = "govuk-input govuk-input--width-20 worklist-fontsize" })
+                            }
+                        </div>
+                        <div class="govuk-form-group">
+                            <button type="submit" class="govuk-button worklist-fontsize">@Resource.Filter</button>
+                            <button id="awaitingpayment-reset" type="button" class="govuk-button govuk-button--secondary worklist-fontsize">@Resource.Reset</button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (Model.AwaitingPaymentResult != null)
+            {
+                if (Model.AwaitingPaymentResult.Results.Count > 0)
+                {
+                    <table class="govuk-table">
+                        <caption class="govuk-table__caption govuk-visually-hidden">@Resource.AwaitingPaymentCaption</caption>
+                        <thead class="govuk-table__head">
+                            <tr class="govuk-table__row">
+                                <th scope="col" class="govuk-table__header">@Resource.NotificationRef</th>
+                                <th scope="col" class="govuk-table__header">@Resource.Notifier</th>
+                                <th scope="col" class="govuk-table__header">@Resource.DateSubmitted</th>
+                                <th scope="col" class="govuk-table__header">@Resource.NotificationCharge</th>
+                                <th scope="col" class="govuk-table__header">@Resource.AmountPaid</th>
+                                <th scope="col" class="govuk-table__header">@Resource.Action</th>
+                            </tr>
+                        </thead>
+                        <tbody class="govuk-table__body">
+                            @foreach (var row in Model.AwaitingPaymentResult.Results)
+                            {
+                                <tr class="govuk-table__row">
+                                    <td class="govuk-table__cell">
+                                        @Html.ActionLink(
+                                            linkText: row.NotificationNumber.ToNonBreakingString(),
+                                            actionName: "Index",
+                                            controllerName: "Home",
+                                            routeValues: new { id = row.NotificationId, area = row.IsImport ? "ImportNotification" : "AdminExportAssessment" },
+                                            htmlAttributes: null)
+                                    </td>
+                                    <td class="govuk-table__cell">@row.Notifier</td>
+                                    <td class="govuk-table__cell">@Html.Gds().DisplayShortDate(row.DateSubmitted.DateTime)</td>
+                                    <td class="govuk-table__cell">@row.NotificationCharge.ToString("C")</td>
+                                    <td class="govuk-table__cell">@row.AmountPaid.ToString("C")</td>
+                                    <td class="govuk-table__cell">
+                                        <a class="govuk-link" href="@Url.Action("Index", "AccountManagement", new { id = row.NotificationId, area = row.IsImport ? "AdminImportAssessment" : "AdminExportAssessment" })">@Resource.FinanceManagement<span class="govuk-visually-hidden"> @row.NotificationNumber</span></a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+                    @Html.Pager(Model.AwaitingPaymentResult.PageSize, Model.AwaitingPaymentResult.PageNumber, Model.AwaitingPaymentResult.TotalCount).Options(o =>
+                    {
+                        o.AddRouteValue("tab", "awaitingpayment");
+                        o.AddRouteValue("awaitingPaymentFilter.NotificationNumber", Model.AwaitingPaymentFilter.NotificationNumber);
+                        o.AddRouteValue("awaitingPaymentFilter.Notifier", Model.AwaitingPaymentFilter.Notifier);
+                        o.AddRouteValue("awaitingPaymentFilter.NotificationCharge", Model.AwaitingPaymentFilter.NotificationCharge);
+                    })
+                }
+                else
+                {
+                    <p class="govuk-body">@Resource.NoAwaitingPaymentNotificationsFoundDescription</p>
+                }
+            }
+        </div>
+    }
 </div>
 
 @section scripts {
@@ -443,6 +561,11 @@
             $("#import-reset").click(function(e) {
                 e.preventDefault();
                 window.location.href = '@Url.Action("Index", "Worklist", new { area = "Admin", tab = "import" })';
+            });
+
+            $("#awaitingpayment-reset").click(function(e) {
+                e.preventDefault();
+                window.location.href = '@Url.Action("Index", "Worklist", new { area = "Admin", tab = "awaitingpayment" })';
             });
         });
     </script>
