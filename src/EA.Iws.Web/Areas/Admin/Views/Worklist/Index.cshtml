@@ -7,7 +7,7 @@
 @model EA.Iws.Web.Areas.Admin.ViewModels.Worklist.WorklistViewModel
 
 @{
-    ViewBag.Title = "Worklist";
+    ViewBag.Title = Resource.Worklist;
     Layout = "~/Areas/Admin/Views/Worklist/_Layout.cshtml";
     var currentTab = ViewBag.CurrentTab != null
         ? (WorklistController.WorklistTab)ViewBag.CurrentTab
@@ -40,7 +40,7 @@
     {
         if (!commentDate.HasValue)
         {
-            return "- -";
+            return Resource.NoComment;
         }
 
         var dateLabel = commentDate.Value.ToString("d MMM yyyy");
@@ -74,13 +74,13 @@
 <h1 class="govuk-heading-l">@Resource.Worklist</h1>
 
 <div class="govuk-tabs">
-    <h2 class="govuk-tabs__title">Contents</h2>
+    <h2 class="govuk-tabs__title">@Resource.Contents</h2>
     <ul class="govuk-tabs__list">
         <li class="govuk-tabs__list-item worklist-fontsize @(currentTab == WorklistController.WorklistTab.Export ? "govuk-tabs__list-item--selected" : "")">
-            <a class="govuk-tabs__tab" href="@Url.Action("Index", "Worklist", new { area = "Admin", tab = "export" })">Exports</a>
+            <a class="govuk-tabs__tab" href="@Url.Action("Index", "Worklist", new { area = "Admin", tab = "export" })">@Resource.Exports</a>
         </li>
         <li class="govuk-tabs__list-item worklist-fontsize @(currentTab == WorklistController.WorklistTab.Import ? "govuk-tabs__list-item--selected" : "")">
-            <a class="govuk-tabs__tab" href="@Url.Action("Index", "Worklist", new { area = "Admin", tab = "import" })">Imports</a>
+            <a class="govuk-tabs__tab" href="@Url.Action("Index", "Worklist", new { area = "Admin", tab = "import" })">@Resource.Imports</a>
         </li>
         @if (Model.ShowAwaitingPaymentTab)
         {
@@ -104,11 +104,11 @@
                 <div class="grid-row">
                     <div class="govuk-grid-column-one-quarter">
                         <div class="govuk-form-group">
-                            @Html.LabelFor(m => m.ExportFilter.NotificationNumber, "Notification number", new { @class = "govuk-label worklist-fontsize" })
+                            @Html.LabelFor(m => m.ExportFilter.NotificationNumber, Resource.NotificationNumber, new { @class = "govuk-label worklist-fontsize" })
                             @Html.TextBoxFor(m => m.ExportFilter.NotificationNumber, new { @class = "govuk-input govuk-input--width-20 worklist-fontsize" })
                         </div>
                         <div class="govuk-form-group">
-                            @Html.LabelFor(m => m.ExportFilter.Officer, "Officer", new { @class = "govuk-label worklist-fontsize" })
+                            @Html.LabelFor(m => m.ExportFilter.Officer, Resource.Officer, new { @class = "govuk-label worklist-fontsize" })
                             @Html.TextBoxFor(m => m.ExportFilter.Officer, new { @class = "govuk-input govuk-input--width-20 worklist-fontsize" })
                         </div>
                         <div class="govuk-form-group">
@@ -219,14 +219,14 @@
                                     <td class="govuk-table__cell">@(row.DecisionRequiredDate.HasValue ? Html.Gds().DisplayShortDate(row.DecisionRequiredDate.Value).ToString() : string.Empty)</td>
                                     <td class="govuk-table__cell">@row.DaysRemaining</td>
                                     <td class="govuk-table__cell">@(row.ConsentedDate.HasValue ? Html.Gds().DisplayShortDate(row.ConsentedDate.Value).ToString() : string.Empty)</td>
-                                    <td class="govuk-table__cell">@(string.IsNullOrWhiteSpace(row.FinancialGuaranteeStatus) ? "Awaiting application" : row.FinancialGuaranteeStatus)</td>
+                                    <td class="govuk-table__cell">@(string.IsNullOrWhiteSpace(row.FinancialGuaranteeStatus) ? Resource.AwaitingApplication : row.FinancialGuaranteeStatus)</td>
                                     <td class="govuk-table__cell">
                                         @if (row.LastCommentDate.HasValue)
                                         {
                                             <span>@FormatLastComment(row.LastCommentDate, row.LastCommentUser)</span>
                                             <br />
                                             @Html.ActionLink(
-                                                linkText: "View comments",
+                                                linkText: Resource.ViewComments,
                                                 actionName: "Index",
                                                 controllerName: "Comments",
                                                 routeValues: new { id = row.NotificationId, area = "AdminExportAssessment" },
@@ -234,7 +234,7 @@
                                         }
                                         else
                                         {
-                                            @:- -
+                                            @Resource.NoComment
                                         }
                                     </td>
                                 </tr>
@@ -279,11 +279,11 @@
                 <div class="grid-row">
                     <div class="govuk-grid-column-one-quarter">
                         <div class="govuk-form-group">
-                            @Html.LabelFor(m => m.ImportFilter.NotificationNumber, "Notification number", new { @class = "govuk-label worklist-fontsize" })
+                            @Html.LabelFor(m => m.ImportFilter.NotificationNumber, Resource.NotificationNumber, new { @class = "govuk-label worklist-fontsize" })
                             @Html.TextBoxFor(m => m.ImportFilter.NotificationNumber, new { @class = "govuk-input govuk-input--width-20 worklist-fontsize" })
                         </div>
                         <div class="govuk-form-group">
-                            @Html.LabelFor(m => m.ImportFilter.Officer, "Officer", new { @class = "govuk-label worklist-fontsize" })
+                            @Html.LabelFor(m => m.ImportFilter.Officer, Resource.Officer, new { @class = "govuk-label worklist-fontsize" })
                             @Html.TextBoxFor(m => m.ImportFilter.Officer, new { @class = "govuk-input govuk-input--width-20 worklist-fontsize" })
                         </div>
                         <div class="govuk-form-group">
@@ -391,14 +391,14 @@
                                     <td class="govuk-table__cell">@(row.DecisionRequiredDate.HasValue ? Html.Gds().DisplayShortDate(row.DecisionRequiredDate.Value).ToString() : string.Empty)</td>
                                     <td class="govuk-table__cell">@row.DaysRemaining</td>
                                     <td class="govuk-table__cell">@(row.ConsentedDate.HasValue ? Html.Gds().DisplayShortDate(row.ConsentedDate.Value).ToString() : string.Empty)</td>
-                                    <td class="govuk-table__cell">@(string.IsNullOrWhiteSpace(row.FinancialGuaranteeStatusDescription) ? "Awaiting application" : row.FinancialGuaranteeStatusDescription)</td>
+                                    <td class="govuk-table__cell">@(string.IsNullOrWhiteSpace(row.FinancialGuaranteeStatusDescription) ? Resource.AwaitingApplication : row.FinancialGuaranteeStatusDescription)</td>
                                     <td class="govuk-table__cell">
                                         @if (row.LastCommentDate.HasValue)
                                         {
                                             <span>@FormatLastComment(row.LastCommentDate, row.LastCommentUser)</span>
                                             <br />
                                             @Html.ActionLink(
-                                                linkText: "View comments",
+                                                linkText: Resource.ViewComments,
                                                 actionName: "Index",
                                                 controllerName: "Comments",
                                                 routeValues: new { id = row.NotificationId, area = "AdminImportAssessment" },
@@ -406,7 +406,7 @@
                                         }
                                         else
                                         {
-                                            @:- -
+                                            @Resource.NoComment
                                         }
                                     </td>
                                 </tr>
@@ -446,7 +446,7 @@
             {
                 <div class="govuk-error-summary" data-module="govuk-error-summary">
                     <div role="alert">
-                        <h2 class="govuk-error-summary__title">There is a problem</h2>
+                        <h2 class="govuk-error-summary__title">@Resource.ThereIsAProblem</h2>
                         <div class="govuk-error-summary__body">
                             <ul class="govuk-list govuk-error-summary__list">
                                 <li><a href="#@Html.IdFor(m => m.AwaitingPaymentFilter.NotificationCharge)">@Resource.NotificationChargeInvalid</a></li>
@@ -476,7 +476,7 @@
                             @if (Model.HasInvalidNotificationCharge)
                             {
                                 <p id="notification-charge-error" class="govuk-error-message worklist-fontsize">
-                                    <span class="govuk-visually-hidden">Error:</span> @Resource.NotificationChargeInvalid
+                                    <span class="govuk-visually-hidden">@Resource.ErrorPrefix</span> @Resource.NotificationChargeInvalid
                                 </p>
                                 @Html.TextBoxFor(m => m.AwaitingPaymentFilter.NotificationCharge, new { @class = "govuk-input govuk-input--width-20 govuk-input--error worklist-fontsize", aria_describedby = "notification-charge-error" })
                             }

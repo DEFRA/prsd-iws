@@ -338,5 +338,77 @@ namespace EA.Iws.Web.Areas.Admin.Views.Worklist {
                 return ResourceManager.GetString("NotificationChargeInvalid", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Contents.
+        /// </summary>
+        public static string Contents {
+            get {
+                return ResourceManager.GetString("Contents", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Exports.
+        /// </summary>
+        public static string Exports {
+            get {
+                return ResourceManager.GetString("Exports", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Imports.
+        /// </summary>
+        public static string Imports {
+            get {
+                return ResourceManager.GetString("Imports", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Awaiting application.
+        /// </summary>
+        public static string AwaitingApplication {
+            get {
+                return ResourceManager.GetString("AwaitingApplication", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to View comments.
+        /// </summary>
+        public static string ViewComments {
+            get {
+                return ResourceManager.GetString("ViewComments", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to - -.
+        /// </summary>
+        public static string NoComment {
+            get {
+                return ResourceManager.GetString("NoComment", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to There is a problem.
+        /// </summary>
+        public static string ThereIsAProblem {
+            get {
+                return ResourceManager.GetString("ThereIsAProblem", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Error:.
+        /// </summary>
+        public static string ErrorPrefix {
+            get {
+                return ResourceManager.GetString("ErrorPrefix", resourceCulture);
+            }
+        }
     }
 }
