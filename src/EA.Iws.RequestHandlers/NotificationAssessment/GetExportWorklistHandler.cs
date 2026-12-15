@@ -1,6 +1,8 @@
 namespace EA.Iws.RequestHandlers.NotificationAssessment
 {
+    using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Threading.Tasks;
     using Core.NotificationAssessment;
     using Domain;
@@ -14,6 +16,7 @@ namespace EA.Iws.RequestHandlers.NotificationAssessment
     internal class GetExportWorklistHandler : IRequestHandler<GetExportWorklist, ExportWorklistResult>
     {
         private const int PageSize = 25;
+        private const string DaysRemainingNotApplicable = "N/A";
 
         private readonly IExportWorklistRepository worklistRepository;
         private readonly INotificationAssessmentRepository notificationAssessmentRepository;
@@ -80,13 +83,26 @@ namespace EA.Iws.RequestHandlers.NotificationAssessment
 
             var decisionRequiredBy = await decisionRequiredByCalculator.GetDecisionRequiredByDate(notification, assessment);
 
-            // Calculate days remaining using the same logic as "Notifications requiring attention"
-            // Returns either number of days or "Overdue"
+            // Once a decision has been made (consented, objected or withdrawn) there is no deadline left to count down to,
+            // so the decision required date passing must not show the notification as "Overdue".
+            // Otherwise returns either number of days or "Overdue", as for "Notifications requiring attention".
+            var decisionMade = summary.ConsentedDate.HasValue || summary.ObjectedDate.HasValue || summary.WithdrawnDate.HasValue;
+
             string daysRemaining = null;
-            if (decisionRequiredBy.HasValue)
+            if (decisionMade)
+            {
+                daysRemaining = DaysRemainingNotApplicable;
+            }
+            else if (decisionRequiredBy.HasValue)
             {
                 daysRemaining = daysRemainingCalculator.Calculate(decisionRequiredBy.Value);
             }
+
+            // Calculate the end of the In Assessment period which is whenever the 
+            // status changes to Consented, Objected or Withdrawn - whichever comes first
+            // This may not be the date represented - e.g. If a Withdrawn notification is shown the earliest 
+            // date may be Consented as this was the status which brought the notification out of "In Assessment"
+            DateTime? outOfAssessment = new[] { summary.ConsentedDate, summary.ObjectedDate, summary.WithdrawnDate, SystemTime.UtcNow }.Min();
 
             // Calculate working days in assessment from date picked up by officer to today
             int? workingDaysInAssessment = null;
@@ -94,7 +110,7 @@ namespace EA.Iws.RequestHandlers.NotificationAssessment
             {
                 workingDaysInAssessment = workingDayCalculator.GetWorkingDays(
                     summary.DatePickedUpByOfficer.Value,
-                    SystemTime.UtcNow,
+                    outOfAssessment.Value,
                     false,
                     notification.CompetentAuthority);
             }
