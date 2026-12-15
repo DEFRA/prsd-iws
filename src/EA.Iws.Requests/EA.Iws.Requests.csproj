@@ -272,6 +272,7 @@
     <Compile Include="Movement\PartialReject\RecordParialOperationCompleteInternal.cs" />
     <Compile Include="Movement\PartialReject\RecordPartialRejectionInternal.cs" />
     <Compile Include="Movement\Reject\GetRejectionByMovementId.cs" />
+    <Compile Include="Movement\SetMovementContainer.cs" />
     <Compile Include="NotificationAssessment\AddCarrier.cs" />
     <Compile Include="NotificationAssessment\AddNotificationComment.cs" />
     <Compile Include="NotificationAssessment\CheckFinancialGuaranteeStatus.cs" />

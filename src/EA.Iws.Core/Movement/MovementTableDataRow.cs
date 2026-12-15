@@ -29,5 +29,7 @@
 
         public bool IsReceived { get; set; }
         public bool IsPartialRejection { get; set; }
+
+        public string ContainerReference { get; set; }
   }
 }

@@ -126,6 +126,9 @@
   <data name="ChangeShipmentPlaceholder" xml:space="preserve">
     <value>Go to shipment</value>
   </data>
+  <data name="ContainerReference" xml:space="preserve">
+    <value>Container reference number</value>
+  </data>
   <data name="MainHeading" xml:space="preserve">
     <value>Edit Shipment Data</value>
   </data>

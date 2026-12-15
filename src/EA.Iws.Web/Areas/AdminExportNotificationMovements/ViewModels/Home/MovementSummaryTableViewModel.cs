@@ -27,6 +27,8 @@
 
         public ShipmentType? WasShipmentAccepted { get; set; }
 
+        public string ContainerReference { get; set; }
+
         public MovementSummaryTableViewModel(MovementTableDataRow data)
         {
             Id = data.Id;
@@ -39,6 +41,7 @@
             Unit = data.QuantityUnits;
             RecoveredOrDisposedOf = data.CompletedDate;
             WasShipmentAccepted = GetShipmentOutcome(data);
+            ContainerReference = data.ContainerReference;
         }
 
         public bool IsShipped()

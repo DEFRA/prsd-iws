@@ -149,6 +149,12 @@
                     <hr />
                 </div>
 
+                <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.ContainerReference)">
+                    @Html.LabelFor(m => m.ContainerReference, string.Format(Resource.ContainerReference, operationLabelVerb), new { @class = "form-label-bold" })
+                    @Html.Gds().TextBoxFor(m => m.ContainerReference, new { @class = "form-control-narrow govuk-input govuk-!-width-one-quarter" })
+                </div>
+                <hr />
+
                 <div id="dvRecoveryDate" style="display: @(Model.ShipmentTypes == ShipmentType.Rejected ? "none" : "block")">
                     <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.Date)">
                         @Html.LabelFor(m => m.Date, string.Format(Resource.RecoveryDate, operationLabelVerb), new { @class = "form-label-bold" })
@@ -159,7 +165,7 @@
                 </div>
 
                 @* Do you want to enter comments? - shown for Accepted / no outcome.
-                   Hidden for Partially/Rejected where stats marking is mandatory (mirrors the Capture page). *@
+            Hidden for Partially/Rejected where stats marking is mandatory (mirrors the Capture page). *@
                 <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.HasComments)" id="dvCommentsOptions"
                      style="display: @(Model.ShipmentTypes == ShipmentType.Partially || Model.ShipmentTypes == ShipmentType.Rejected ? "none" : "block")">
                     @Html.LabelFor(m => m.HasComments, new { @class = "form-label-bold" })

@@ -129,10 +129,11 @@
                         ? movement.ActualDateOfShipment.Value
                         : default(DateTime);
                     var packagingInfos = movement.PackagingTypes.Select(p => new DraftPackagingInfo() { PackagingType = p }).ToList();
+                    var containerReference = movement.ContainerReference;
 
                     return new DraftMovement(draftMovementId, movement.NotificationNumber,
                             shipmentNumber, quantity, units,
-                            shipmentDate, packagingInfos);
+                            shipmentDate, packagingInfos, containerReference);
                 });
             });
         }

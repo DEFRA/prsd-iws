@@ -89,6 +89,15 @@ namespace EA.Iws.Web.Areas.AdminExportNotificationMovements.Views.MovementOverri
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Container reference number.
+        /// </summary>
+        public static string ContainerReference {
+            get {
+                return ResourceManager.GetString("ContainerReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit Shipment Data.
         /// </summary>
         public static string MainHeading {

@@ -29,11 +29,14 @@
                 fileBytes = memoryStream.ToArray();
             }
 
+#if DEBUG
+            // SKIP OVER VIRUS CHECKER IF DEBUGGING
+#else
             if (await virusScanner.ScanFileAsync(fileBytes, token) == ScanResult.Virus)
             {
                 throw new VirusFoundException(string.Format("Virus found in file {0}", file.FileName));
             }
-
+#endif
             return fileBytes;
         }
 

@@ -44,5 +44,8 @@
 
         [DisplayName("Notification expired (Y/N)")]
         public string FileExpired { get; set; }
+
+        [DisplayName("Number of container reference numbers")]
+        public int Containers { get; set; }
     }   
 }

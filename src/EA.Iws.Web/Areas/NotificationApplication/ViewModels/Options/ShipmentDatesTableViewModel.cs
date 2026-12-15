@@ -28,6 +28,8 @@
 
         public ShipmentType? WasShipmentAccepted { get; set; }
 
+        public string ContainerReference { get; set; }
+
         public ShipmentDatesTableViewModel(MovementTableDataRow data)
         {
             Number = data.Number;
@@ -41,6 +43,7 @@
             Unit = data.QuantityUnits;
             RecoveredOrDisposedOf = data.CompletedDate;
             WasShipmentAccepted = GetShipmentOutcome(data);
+            ContainerReference = data.ContainerReference;
         }
 
         // Determine the shipment outcome strictly from what is recorded on the row.

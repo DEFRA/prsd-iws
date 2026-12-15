@@ -23,6 +23,8 @@
 
         public DateTime? ActualDateOfShipment { get; set; }
 
+        public string ContainerReference { get; set; }
+
         public bool MissingNotificationNumber { get; set; }
 
         public bool MissingShipmentNumber { get; set; }

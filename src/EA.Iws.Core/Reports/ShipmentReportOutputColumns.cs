@@ -44,6 +44,9 @@
         [Display(Name = "Actual Date Of Shipment")]
         ActualDateOfShipment,
 
+        [Display(Name = "Container Reference Number")]
+        ContainerReference,
+
         [Display(Name = "Consent Valid From")]
         ConsentValidFrom,
 

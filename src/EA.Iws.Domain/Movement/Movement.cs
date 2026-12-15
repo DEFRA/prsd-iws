@@ -80,6 +80,20 @@
             stateMachine = CreateStateMachine();
         }
 
+        internal Movement(int movementNumber, Guid notificationId, DateTime date, Guid createdBy, string containerReference)
+        {
+            Number = movementNumber;
+            NotificationId = notificationId;
+            Date = date;
+            CreatedBy = createdBy.ToString();
+            ContainerReference = containerReference;
+            CreatedOnDate = SystemTime.UtcNow;
+
+            Status = MovementStatus.New;
+            StatusChangeCollection = new List<MovementStatusChange>();
+            stateMachine = CreateStateMachine();
+        }
+
         public int Number { get; private set; }
 
         public Guid NotificationId { get; private set; }
@@ -125,6 +139,8 @@
         public string CreatedBy { get; private set; }
 
         public DateTime CreatedOnDate { get; internal set; }
+
+        public string ContainerReference { get; private set; }
 
         public string Comments { get; private set; }
 
@@ -347,6 +363,12 @@
         {
             Guard.ArgumentNotNullOrEmpty(() => comments, comments);
             Comments = comments;
+        }
+
+        public void SetContainer(string containerReference)
+        {
+            Guard.ArgumentNotNullOrEmpty(() => containerReference, containerReference);
+            ContainerReference = containerReference;
         }
 
         public void SetStatsMarking(string statsMarking)

@@ -527,6 +527,7 @@
     <Compile Include="Movement\PartialReject\RecordParialOperationCompleteInternalHandler.cs" />
     <Compile Include="Movement\PartialReject\RecordPartialRejectionInternalHandler.cs" />
     <Compile Include="Movement\Reject\GetRejectionByMovementIdHandler.cs" />
+    <Compile Include="Movement\SetMovementContainerHandler.cs" />
     <Compile Include="Movement\SetMovementCommentsHandler.cs" />
     <Compile Include="Movement\SetMultipleMovementFileIdHandler.cs" />
     <Compile Include="Movement\SetMovementReceiptAndRecoveryDataHandler.cs" />
@@ -684,6 +685,7 @@
     <Compile Include="NotificationAssessment\ObjectNotificationApplicationHandler.cs" />
     <Compile Include="NotificationAssessment\WithdrawNotificationApplicationHandler.cs" />
     <Compile Include="NotificationMovements\GetReceivedMovementsHandler.cs" />
+    <Compile Include="NotificationMovements\Mappings\ContainerReferenceDataRowMap.cs" />
     <Compile Include="NotificationMovements\Mappings\NotificationNumberDataRowMap.cs" />
     <Compile Include="NotificationMovements\Mappings\PackagingDataMap.cs" />
     <Compile Include="NotificationMovements\Mappings\PackagingTypesDataRowMap.cs" />

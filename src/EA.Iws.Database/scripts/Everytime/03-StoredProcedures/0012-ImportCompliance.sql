@@ -240,6 +240,7 @@ FROM
 	,A.SiteOfExportName	
 	,A.FacilityName
 	,A.WasteType
+	,NULL
 	FROM
 	(
 		SELECT N.NotificationId, N.NotificationNumber

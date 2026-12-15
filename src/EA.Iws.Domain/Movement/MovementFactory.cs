@@ -111,5 +111,10 @@
         {
             return new Movement(shipmentNumber, notificationId, actualDateOfShipment, userContext.UserId);
         }
+
+        public Movement Create(Guid notificationId, int shipmentNumber, DateTime actualDateOfShipment, string containerReference)
+        {
+            return new Movement(shipmentNumber, notificationId, actualDateOfShipment, userContext.UserId, containerReference);
+        }
     }
 }

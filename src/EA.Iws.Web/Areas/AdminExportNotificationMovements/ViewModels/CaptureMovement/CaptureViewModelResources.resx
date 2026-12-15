@@ -132,6 +132,9 @@
   <data name="Comments" xml:space="preserve">
     <value>Comments</value>
   </data>
+  <data name="ContainerReference" xml:space="preserve">
+    <value>Container reference number</value>
+  </data>
   <data name="HasComments" xml:space="preserve">
     <value>Do you want to enter comments against this shipment?</value>
   </data>

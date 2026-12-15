@@ -68,7 +68,8 @@
                 RejectedUnit = model.RejectedUnits,
                 IsReceived = isAccepted,
                 IsRejected = isRejected,
-                IsPartiallyRejected = isPartiallyRejected
+                IsPartiallyRejected = isPartiallyRejected,
+                ContainerReference = model.ContainerReference
             };
 
             await mediator.SendAsync(new SetMovementReceiptAndRecoveryData(data));

@@ -107,6 +107,15 @@ namespace EA.Iws.Web.Areas.AdminExportNotificationMovements.ViewModels.CaptureMo
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Container reference number.
+        /// </summary>
+        public static string ContainerReference {
+            get {
+                return ResourceManager.GetString("ContainerReference", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Do you want to enter comments against this shipment?.
         /// </summary>
         public static string HasComments {
