@@ -40,7 +40,8 @@ BEGIN
         ImportCountryName				NVARCHAR(2048),
 		SiteOfExportName				NVARCHAR(2048),
 		FacilityName					NVARCHAR(MAX),
-		WasteType						NVARCHAR(64)  
+		WasteType						NVARCHAR(64),
+		Containers						INT
 	)
 
 	INSERT INTO @ComplianceReport EXEC [Reports].[ExportCompliance] @DateType, @CompetentAuthority, @From, @To

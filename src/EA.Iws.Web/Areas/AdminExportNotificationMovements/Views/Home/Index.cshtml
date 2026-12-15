@@ -50,6 +50,18 @@
     }
 }
 
+@helper DisplayContainer(string text)
+{
+    if (!string.IsNullOrEmpty(text))
+    {
+        @(text)
+    }
+    else
+    {
+        @:- -
+    }
+}
+
 <div class="shipping-home">
 
     <h1 class="govuk-heading-l">
@@ -224,7 +236,7 @@
                                                 @DisplayQuantity(Model.TableData[i].Quantity, Model.TableData[i].Unit, Model.TableData[i].Status)
                                             </td>
                                             <td class="govuk-table__cell">
-                                                @DisplayString(Model.TableData[i].ContainerReference, Model.TableData[i].Status)
+                                                @DisplayContainer(Model.TableData[i].ContainerReference)
                                             </td>
                                             <td class="govuk-table__cell">
                                                 @DisplayDate(Model.TableData[i].RecoveredOrDisposedOf, Model.TableData[i].Status)

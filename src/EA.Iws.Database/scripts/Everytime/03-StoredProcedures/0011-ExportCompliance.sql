@@ -87,6 +87,36 @@ SET NOCOUNT ON;
 	)
 
 
+	DECLARE @ContainerCount TABLE
+	(
+		NotificationId			UNIQUEIDENTIFIER NOT NULL,   
+		Containers				INT NULL
+	)
+
+
+	INSERT INTO @ContainerCount
+	SELECT DISTINCT N.[Id],
+					count(*)
+	FROM	[Notification].[Notification] N
+	INNER JOIN
+			[Notification].[Movement] M
+		ON	M.[NotificationId] = N.[Id]
+	INNER JOIN
+			[Notification].[Consent] C
+		ON	[N].[Id] = [C].[NotificationApplicationId]
+	LEFT JOIN 
+			[Notification].NotificationDates D 
+		ON	D.[NotificationAssessmentId] = n.[Id]			 
+	WHERE	m.[ContainerReference] IS NOT NULL
+	AND		n.[CompetentAuthority] = @CompetentAuthority
+	AND		(@dateType = 'NotificationReceivedDate' AND  [NotificationReceivedDate] BETWEEN @from AND @to
+				OR	@dateType = 'ConsentFrom' AND  C.[From]  BETWEEN @from AND @to
+				OR	@dateType = 'ConsentTo' AND  C.[To] BETWEEN @from AND @to	)	
+	GROUP BY	n.[Id]
+	HAVING		count(*) > 0;
+
+
+
 	INSERT INTO @ExportNotifications 
 SELECT DISTINCT A.*	
 		,CASE
@@ -318,6 +348,7 @@ FROM
 	,A.SiteOfExportName	
 	,A.FacilityName
 	,A.WasteType		
+	,A.Containers
 	FROM
 	(
 		SELECT N.NotificationId, N.NotificationNumber
@@ -338,7 +369,8 @@ FROM
 		,N.ImportCountryName		
 		,N.SiteOfExportName	
 		,N.FacilityName
-		,N.WasteType		
+		,N.WasteType
+		,CC.Containers
 		FROM
 		@ExportNotifications N
 		LEFT JOIN	
@@ -347,6 +379,9 @@ FROM
 		LEFT JOIN
 		@ExportQuantity Q ON
 		Q.NotificationId = N.NotificationId
+		LEFT JOIN
+		@ContainerCount CC ON
+		CC.NotificationId = N.NotificationId
 	) A
 	ORDER BY A.NotificationNumber
 END
