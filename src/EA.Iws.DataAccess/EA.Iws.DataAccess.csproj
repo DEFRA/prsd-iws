@@ -248,6 +248,7 @@
     <Compile Include="Repositories\GovUkPaySessionRepository.cs" />
     <Compile Include="Repositories\Imports\ImportMovementPartailRejectionRepository.cs" />
     <Compile Include="Repositories\Imports\ImportNotificationAdditionalChargeRepository.cs" />
+    <Compile Include="Repositories\Imports\ImportNotificationDatesRepository.cs" />
     <Compile Include="Repositories\Imports\KeyDatesRepository.cs" />
     <Compile Include="Repositories\Imports\WasteComponentRepository.cs" />
     <Compile Include="Repositories\ImportWorklistRepository.cs" />
