@@ -16,6 +16,7 @@ namespace EA.Iws.RequestHandlers.NotificationAssessment
     internal class GetExportWorklistHandler : IRequestHandler<GetExportWorklist, ExportWorklistResult>
     {
         private const int PageSize = 25;
+        private const string DaysRemainingNotApplicable = "N/A";
 
         private readonly IExportWorklistRepository worklistRepository;
         private readonly INotificationAssessmentRepository notificationAssessmentRepository;
@@ -82,10 +83,17 @@ namespace EA.Iws.RequestHandlers.NotificationAssessment
 
             var decisionRequiredBy = await decisionRequiredByCalculator.GetDecisionRequiredByDate(notification, assessment);
 
-            // Calculate days remaining using the same logic as "Notifications requiring attention"
-            // Returns either number of days or "Overdue"
+            // Once a decision has been made (consented, objected or withdrawn) there is no deadline left to count down to,
+            // so the decision required date passing must not show the notification as "Overdue".
+            // Otherwise returns either number of days or "Overdue", as for "Notifications requiring attention".
+            var decisionMade = summary.ConsentedDate.HasValue || summary.ObjectedDate.HasValue || summary.WithdrawnDate.HasValue;
+
             string daysRemaining = null;
-            if (decisionRequiredBy.HasValue)
+            if (decisionMade)
+            {
+                daysRemaining = DaysRemainingNotApplicable;
+            }
+            else if (decisionRequiredBy.HasValue)
             {
                 daysRemaining = daysRemainingCalculator.Calculate(decisionRequiredBy.Value);
             }

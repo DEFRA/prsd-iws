@@ -3,6 +3,7 @@
     using Areas.NotificationApplication.Controllers;
     using Areas.NotificationApplication.ViewModels.PhysicalCharacteristics;
     using Core.Notification.Audit;
+    using Core.WasteType;
     using FakeItEasy;
     using Prsd.Core.Mediator;
     using System;
@@ -51,6 +52,27 @@
             };
             var result = await physicalCharacteristicsController.Index(model, false) as RedirectToRouteResult;
             RouteAssert.RoutesTo(result.RouteValues, "Index", "BaselOecdCode");
+        }
+
+        [Fact]
+        public async Task Post_InvalidModel_ReturnsViewWithEnumTypeSetForRedisplay()
+        {
+            // Mirrors what model binding produces: EnumType is never posted back with the form.
+            var physicalCharacteristics = new CheckBoxCollectionViewModel
+            {
+                PossibleValues = new[] { new SelectListItem { Value = PhysicalCharacteristicType.Solid.ToString() } },
+                ShowEnumValue = true
+            };
+            var model = new PhysicalCharacteristicsViewModel()
+            {
+                PhysicalCharacteristics = physicalCharacteristics
+            };
+            physicalCharacteristicsController.ModelState.AddModelError(string.Empty, "Please choose at least one physical characteristic");
+
+            var result = await physicalCharacteristicsController.Index(model) as ViewResult;
+
+            var resultModel = (PhysicalCharacteristicsViewModel)result.Model;
+            Assert.Equal((int)PhysicalCharacteristicType.Solid, resultModel.PhysicalCharacteristics.GetEnumValue(PhysicalCharacteristicType.Solid.ToString()));
         }
     }
 }
