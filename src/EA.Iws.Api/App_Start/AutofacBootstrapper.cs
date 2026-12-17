@@ -77,7 +77,13 @@
                 var jsonSerializer = c.Resolve<IJsonSerializer>();
                 var logger = c.Resolve<ILogger>();
 
-                var httpClientHandlerConfig = new HttpClientHandlerConfig();
+                var httpClientHandlerConfig = new HttpClientHandlerConfig
+                {
+                    ProxyEnabled = appConfig.ProxyEnabled,
+                    ProxyUseDefaultCredentials = appConfig.ProxyUseDefaultCredentials,
+                    ProxyWebAddress = appConfig.ProxyWebAddress,
+                    ByPassProxyOnLocal = appConfig.ByPassProxyOnLocal
+                };
 
                 return new PayClient(appConfig.GovUkPayBaseUrl,
                     appConfig.GovUkPayApiKey,

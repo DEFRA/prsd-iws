@@ -23,7 +23,7 @@
         private readonly INotificationApplicationRepository notificationApplicationRepository;
         private readonly INotificationTransactionCalculator transactionCalculator;
         private readonly IGovUkPaySessionRepository paySessionRepository;
-        private readonly GovUkPaySessionSettlement settlement;
+        private readonly GovUkPayReconciliation reconciliation;
         private readonly IGovUkPayConfiguration configuration;
         private readonly IPayClient payClient;
         private readonly IwsContext context;
@@ -33,7 +33,7 @@
             INotificationApplicationRepository notificationApplicationRepository,
             INotificationTransactionCalculator transactionCalculator,
             IGovUkPaySessionRepository paySessionRepository,
-            GovUkPaySessionSettlement settlement,
+            GovUkPayReconciliation reconciliation,
             IGovUkPayConfiguration configuration,
             IPayClient payClient,
             IwsContext context,
@@ -43,7 +43,7 @@
             this.notificationApplicationRepository = notificationApplicationRepository;
             this.transactionCalculator = transactionCalculator;
             this.paySessionRepository = paySessionRepository;
-            this.settlement = settlement;
+            this.reconciliation = reconciliation;
             this.configuration = configuration;
             this.payClient = payClient;
             this.context = context;
@@ -68,7 +68,7 @@
 
             // The user may have paid without coming back to the return URL, so earlier payments are
             // settled before the balance is read; otherwise they would be charged twice.
-            var unfinished = await SettleFinishedPayments(message.NotificationId);
+            var unfinished = await reconciliation.SettleFinishedPayments(message.NotificationId);
 
             var balance = await transactionCalculator.Balance(message.NotificationId);
             var amountInPence = balance > 0 ? decimal.ToInt32(decimal.Round(balance * 100m)) : 0;
@@ -135,38 +135,6 @@
                 Description = description,
                 NextUrl = paymentResult.NextUrl
             };
-        }
-
-        private async Task<IList<KeyValuePair<GovUkPaySession, PaymentWithAllLinks>>> SettleFinishedPayments(Guid notificationId)
-        {
-            var unfinished = new List<KeyValuePair<GovUkPaySession, PaymentWithAllLinks>>();
-            var settledAny = false;
-
-            foreach (var session in await paySessionRepository.GetInProgressByNotificationId(notificationId))
-            {
-                var payment = await payClient.GetPayment(session.PaymentId);
-
-                if (!payment.State.Finished)
-                {
-                    unfinished.Add(new KeyValuePair<GovUkPaySession, PaymentWithAllLinks>(session, payment));
-                    continue;
-                }
-
-                await settlement.Settle(session,
-                    payment.State.Status,
-                    payment.State.Finished,
-                    payment.Amount,
-                    payment.CreatedDate);
-
-                settledAny = true;
-            }
-
-            if (settledAny)
-            {
-                await context.SaveChangesAsync();
-            }
-
-            return unfinished;
         }
 
         private CreateGovUkPaymentResult ResumeOrReportInProgress(GovUkPaySession session, PaymentWithAllLinks payment)
