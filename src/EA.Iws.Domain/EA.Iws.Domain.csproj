@@ -359,6 +359,7 @@
     <Compile Include="NotificationAssessment\ExportWorklistSummary.cs" />
     <Compile Include="NotificationAssessment\FinancialGuaranteeDecisionRequired.cs" />
     <Compile Include="NotificationAssessment\GovUkPaySession.cs" />
+    <Compile Include="NotificationAssessment\GovUkPaySessionSettlement.cs" />
     <Compile Include="NotificationAssessment\IConsultationRepository.cs" />
     <Compile Include="NotificationAssessment\IDecisionRequiredByCalculator.cs" />
     <Compile Include="DaysRemainingCalculator.cs" />

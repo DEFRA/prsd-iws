@@ -79,6 +79,15 @@ namespace EA.Iws.Web.Areas.NotificationApplication.Views.WhatToDoNext {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to An online payment for this notification is already in progress. Try again later, or pay by bank transfer..
+        /// </summary>
+        public static string OnlinePaymentInProgress {
+            get {
+                return ResourceManager.GetString("OnlinePaymentInProgress", resourceCulture);
+            }
+        }
+
+        /// <summary>
         ///   Looks up a localized string similar to If you are paying from outside the United Kingdom, please include these international banking references..
         /// </summary>
         public static string BankTransferInternational {

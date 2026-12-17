@@ -554,7 +554,6 @@
     <Compile Include="NotificationAssessment\MarkAsInterimHandler.cs" />
     <Compile Include="NotificationAssessment\Payment\CreateGovUkPaymentHandler.cs" />
     <Compile Include="NotificationAssessment\Payment\ProcessGovUkPaymentReturnHandler.cs" />
-    <Compile Include="NotificationAssessment\Payment\SaveGovUkPaySessionHandler.cs" />
     <Compile Include="NotificationAssessment\RemoveTransitStateHandler.cs" />
     <Compile Include="NotificationAssessment\RemoveUnderProhibitionStatusHandler.cs" />
     <Compile Include="NotificationAssessment\SetExitPointHandler.cs" />

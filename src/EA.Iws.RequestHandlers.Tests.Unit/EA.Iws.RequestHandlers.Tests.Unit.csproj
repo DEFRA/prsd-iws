@@ -183,7 +183,6 @@
     <Compile Include="NotificationAssessment\GetTransitStateWithEntryOrExitDataHandlerTests.cs" />
     <Compile Include="NotificationAssessment\Payment\CreateGovUkPaymentHandlerTests.cs" />
     <Compile Include="NotificationAssessment\Payment\ProcessGovUkPaymentReturnHandlerTests.cs" />
-    <Compile Include="NotificationAssessment\Payment\SaveGovUkPaySessionHandlerTests.cs" />
     <Compile Include="NotificationAssessment\UpdateTransitStateEntryOrExitHandlerTests.cs" />
     <Compile Include="NotificationMovements\BulkReceiptRecovery\ReceiptRecoveryAlreadyRecoveredRuleTests.cs" />
     <Compile Include="NotificationMovements\BulkReceiptRecovery\ReceiptRecoveryAlreadyRecievedRuleTests.cs" />

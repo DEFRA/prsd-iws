@@ -9,5 +9,7 @@
         public bool Success { get; set; }
 
         public string PaymentReference { get; set; }
+
+        public decimal Amount { get; set; }
     }
 }

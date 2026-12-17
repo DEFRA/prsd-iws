@@ -10,7 +10,12 @@
 
         Task<GovUkPaySession> GetBySecureToken(string secureToken);
 
-        Task<GovUkPaySession> GetInProgressByNotificationId(Guid notificationId);
+        /// <summary>
+        /// Discards unsaved changes to the session and reads its stored values again.
+        /// </summary>
+        Task Reload(GovUkPaySession session);
+
+        Task<IList<GovUkPaySession>> GetInProgressByNotificationId(Guid notificationId);
 
         Task<IList<GovUkPaySession>> GetFailedByNotificationId(Guid notificationId);
     }

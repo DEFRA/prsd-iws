@@ -3832,6 +3832,7 @@
     <Compile Include="Infrastructure\Validation\CompetentAuthorityEmailAddressAttribute.cs" />
     <Compile Include="Infrastructure\Validation\IsValidMoneyDecimalAttribute.cs" />
     <Compile Include="Infrastructure\Validation\IsValidNumberAttribute.cs" />
+    <Compile Include="Infrastructure\IgnoreNotificationReadOnlyFilterAttribute.cs" />
     <Compile Include="Infrastructure\NotificationReadOnlyFilter.cs" />
     <Compile Include="Infrastructure\StringExtensions.cs" />
     <Compile Include="Infrastructure\Validation\RequiredDateInputAttribute.cs" />

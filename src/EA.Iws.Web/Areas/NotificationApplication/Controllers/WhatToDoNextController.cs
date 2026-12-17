@@ -70,6 +70,8 @@
         {
             var response = await mediator.SendAsync(new GetWhatToDoNextPaymentDataForNotification(id));
 
+            ViewBag.PaymentInProgress = TempData[PaymentInProgressKey] as bool? ?? false;
+
             return View(response);
         }
 
@@ -111,6 +113,8 @@
             }
         }
 
+        private const string PaymentInProgressKey = "GovUkPayPaymentInProgress";
+
         private static readonly string[] AllowedGovUkPayDomains = { "publicapi.payments.service.gov.uk", "card.payments.service.gov.uk" };
 
         private static bool IsValidGovUkPayUrl(string url)
@@ -140,6 +144,8 @@
 
                 if (response.AlreadyPaid || response.PaymentInProgress)
                 {
+                    TempData[PaymentInProgressKey] = response.PaymentInProgress;
+
                     return RedirectToAction("Payment", new { id });
                 }
 
@@ -162,42 +168,23 @@
         }
 
         [HttpGet]
+        [IgnoreNotificationReadOnlyFilter]
         public async Task<ActionResult> PaymentReturn(string secureToken)
         {
+            // The money may already have been taken, so the outcome must be recorded even if the
+            // notification has stopped being editable since the user left for GOV.UK Pay.
+            // The outcome is rendered here, from the payment session, so that the confirmation
+            // page cannot be produced by editing a query string.
             var response = await mediator.SendAsync(new ProcessGovUkPaymentReturn(secureToken));
 
-            if (response.Success)
-            {
-                return RedirectToAction("PaymentSuccess", new { id = response.NotificationId, reference = response.PaymentReference });
-            }
-
-            return RedirectToAction("PaymentFailure", new { id = response.NotificationId });
-        }
-
-        [HttpGet]
-        public async Task<ActionResult> PaymentSuccess(Guid id, string reference)
-        {
-            var paymentData = await mediator.SendAsync(new GetWhatToDoNextPaymentDataForNotification(id));
-
             var model = new PaymentResultViewModel
             {
-                NotificationId = id,
-                PaymentReference = reference,
-                AmountPaid = paymentData.AmountPaid
+                NotificationId = response.NotificationId,
+                PaymentReference = response.PaymentReference,
+                AmountPaid = response.Amount
             };
 
-            return View(model);
-        }
-
-        [HttpGet]
-        public ActionResult PaymentFailure(Guid id)
-        {
-            var model = new PaymentResultViewModel
-            {
-                NotificationId = id
-            };
-
-            return View(model);
+            return View(response.Success ? "PaymentSuccess" : "PaymentFailure", model);
         }
     }
 }
