@@ -7,6 +7,7 @@
     using Core.Shared;
     using Domain.NotificationApplication;
     using Domain.NotificationAssessment;
+    using Domain.Security;
     using Payment;
     using Prsd.Core.Mapper;
     using Prsd.Core.Mediator;
@@ -20,13 +21,15 @@
         private readonly INotificationTransactionCalculator transactionCalculator;
         private readonly IGovUkPaySessionRepository govUkPaySessionRepository;
         private readonly GovUkPayReconciliation reconciliation;
+        private readonly INotificationApplicationAuthorization authorization;
 
         public GetAccountManagementDataHandler(INotificationTransactionRepository repository,
             IMap<IList<NotificationTransaction>, AccountManagementData> accountManagementMap,
             INotificationChargeCalculator chargeCalculator,
             INotificationTransactionCalculator transactionCalculator,
             IGovUkPaySessionRepository govUkPaySessionRepository,
-            GovUkPayReconciliation reconciliation)
+            GovUkPayReconciliation reconciliation,
+            INotificationApplicationAuthorization authorization)
         {
             this.repository = repository;
             this.accountManagementMap = accountManagementMap;
@@ -34,10 +37,14 @@
             this.transactionCalculator = transactionCalculator;
             this.govUkPaySessionRepository = govUkPaySessionRepository;
             this.reconciliation = reconciliation;
+            this.authorization = authorization;
         }
 
         public async Task<AccountManagementData> HandleAsync(GetAccountManagementData message)
         {
+            // Checked first so only users of this notification can trigger a GOV.UK Pay lookup for it.
+            await authorization.EnsureAccessAsync(message.NotificationId);
+
             // Picks up online payments made by users who never came back to IWS after paying.
             await reconciliation.TrySettleFinishedPayments(message.NotificationId);
 

@@ -72,7 +72,7 @@
                 notificationApplicationRepository,
                 transactionCalculator,
                 paySessionRepository,
-                settlement,
+                new GovUkPayReconciliation(paySessionRepository, settlement, () => payClient, context),
                 configuration,
                 payClient,
                 context,
