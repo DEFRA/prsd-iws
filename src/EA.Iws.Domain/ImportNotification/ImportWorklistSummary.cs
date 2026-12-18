@@ -14,6 +14,8 @@
         public DateTime? AcknowledgedDate { get; private set; }
         public DateTime? ConsentedDate { get; private set; }
         public DateTime? DecisionRequiredDate { get; private set; }
+        public DateTime? ObjectedDate { get; private set; }
+        public DateTime? WithdrawnDate { get; private set; }
         public ImportNotificationStatus Status { get; private set; }
         public DateTimeOffset? LastCommentDate { get; private set; }
         
@@ -32,6 +34,8 @@
             DateTime? acknowledgedDate,
             DateTime? consentedDate,
             DateTime? decisionRequiredDate,
+            DateTime? objectedDate,
+            DateTime? withdrawnDate,
             ImportNotificationStatus status,
             DateTimeOffset? lastCommentDate,
             int? financialGuaranteeStatus,
@@ -49,6 +53,8 @@
                 AcknowledgedDate = acknowledgedDate,
                 ConsentedDate = consentedDate,
                 DecisionRequiredDate = decisionRequiredDate,
+                ObjectedDate = objectedDate,
+                WithdrawnDate = withdrawnDate,
                 Status = status,
                 LastCommentDate = lastCommentDate,
                 FinancialGuaranteeStatus = financialGuaranteeStatus,

@@ -23,7 +23,7 @@
 
         public async Task UpdateImportObjection(Guid notificationId, DateTime objectedDate, string objectionReason)
         {
-            await context.Database.ExecuteSqlCommandAsync(@"[ImportNotification].[uspSetObjectionNotificationDate] 
+            await context.Database.ExecuteSqlCommandAsync(@"[ImportNotification].[uspSetObjectionNotificationDateReason] 
                 @NotificationId
                 ,@ObjectedDate
                 ,@ObjectionReason",
@@ -34,13 +34,31 @@
 
         public async Task UpdateImportWithdrawl(Guid notificationId, DateTime withdrawnDate, string withdrawnReason)
         {
-            await context.Database.ExecuteSqlCommandAsync(@"[ImportNotification].[uspSetWithdrawnNotificationDate] 
+            await context.Database.ExecuteSqlCommandAsync(@"[ImportNotification].[uspSetWithdrawnNotificationDateReason] 
                 @NotificationId
                 ,@WithdrawnDate
                 ,@WithdrawnReason",
                 new SqlParameter("@NotificationId", notificationId),
                 new SqlParameter("@WithdrawnDate", withdrawnDate),
                 new SqlParameter("@WithdrawnReason", withdrawnReason));
+        }
+
+        public async Task UpdateImportObjectionDate(Guid notificationId, DateTime objectedDate)
+        {
+            await context.Database.ExecuteSqlCommandAsync(@"[ImportNotification].[uspSetObjectionNotificationDate] 
+                @NotificationId
+                ,@ObjectedDate",
+                new SqlParameter("@NotificationId", notificationId),
+                new SqlParameter("@ObjectedDate", objectedDate));
+        }
+
+        public async Task UpdateImportWithdrawlDate(Guid notificationId, DateTime withdrawnDate)
+        {
+            await context.Database.ExecuteSqlCommandAsync(@"[ImportNotification].[uspSetWithdrawnNotificationDate] 
+                @NotificationId
+                ,@WithdrawnDate",
+                new SqlParameter("@NotificationId", notificationId),
+                new SqlParameter("@WithdrawnDate", withdrawnDate));
         }
     }
 }

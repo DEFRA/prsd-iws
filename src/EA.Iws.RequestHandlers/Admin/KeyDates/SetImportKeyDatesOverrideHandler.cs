@@ -11,14 +11,17 @@
     {
         private readonly IKeyDatesOverrideRepository repository;
         private readonly IImportNotificationAssessmentRepository assessmentRepository;
+        private readonly IImportNotificationDatesRepository datesRepository;
         private readonly DecisionRequiredBy decisionRequiredBy;
 
         public SetimportKeyDatesOverrideHandler(IKeyDatesOverrideRepository repository,
             IImportNotificationAssessmentRepository assessmentRepository,
+            IImportNotificationDatesRepository datesRepository,
             DecisionRequiredBy decisionRequiredBy)
         {
             this.repository = repository;
             this.assessmentRepository = assessmentRepository;
+            this.datesRepository = datesRepository;
             this.decisionRequiredBy = decisionRequiredBy;
         }
 
@@ -33,6 +36,16 @@
             }
 
             await repository.SetKeyDatesForNotification(message.Data);
+
+            if (message.Data.ObjectedDate != null)
+            {
+                await datesRepository.UpdateImportObjectionDate(assessment.Id, message.Data.ObjectedDate.Value);
+            }
+
+            if (message.Data.WithdrawnDate != null)
+            {
+                await datesRepository.UpdateImportWithdrawlDate(assessment.Id, message.Data.WithdrawnDate.Value);
+            }
 
             return Unit.Value;
         }

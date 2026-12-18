@@ -11,5 +11,9 @@
         Task UpdateImportObjection(Guid notificationId, DateTime objectedDate, string objectionReason);
 
         Task UpdateImportWithdrawl(Guid notificationId, DateTime withdrawnDate, string withdrawnReason);
+
+        Task UpdateImportObjectionDate(Guid notificationId, DateTime objectedDate);
+
+        Task UpdateImportWithdrawlDate(Guid notificationId, DateTime withdrawnDate);
     }
 }

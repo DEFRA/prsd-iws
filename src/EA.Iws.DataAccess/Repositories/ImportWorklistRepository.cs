@@ -66,6 +66,8 @@
                         x.AcknowledgedDate,
                         x.ConsentedDate,
                         x.DecisionRequiredByDate,
+                        x.ObjectedDate,
+                        x.WithdrawnDate,
                         x.Status,
                         x.LastCommentDate,
                         x.FinancialGuaranteeStatus,
