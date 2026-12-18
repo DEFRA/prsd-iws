@@ -232,6 +232,7 @@
     <Compile Include="Infrastructure\HtmlHelperExtensionsTests.cs" />
     <Compile Include="Infrastructure\MaintenanceModeFilterAttributeTests.cs" />
     <Compile Include="Infrastructure\NotificationOwnerFilterTests.cs" />
+    <Compile Include="Infrastructure\NotificationReadOnlyFilterTests.cs" />
     <Compile Include="Infrastructure\RangeExtensionsTests.cs" />
     <Compile Include="Infrastructure\Validation\CompetentAuthorityEmailAddressAttributeTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

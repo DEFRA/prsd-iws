@@ -39,5 +39,13 @@
 
         [DefaultValue("Payment for notification {0}")]
         public string GovUkPayDescription { get; set; }
+
+        public bool ProxyEnabled { get; set; }
+
+        public bool ByPassProxyOnLocal { get; set; }
+
+        public string ProxyWebAddress { get; set; }
+
+        public bool ProxyUseDefaultCredentials { get; set; }
     }
 }

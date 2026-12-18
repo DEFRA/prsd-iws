@@ -77,9 +77,18 @@
                         All charges for environmental<br /> permits and licences are outside<br /> the scope of VAT
                     </div>
                 </div>
+                
+                var amountDue = Model.Charge - Model.AmountPaid;
+                
                 <div class="noti-amount-paid govuk-body">
-                    <span>Amount Paid:</span>
-                    <span class="price">@Model.AmountPaid.ToString("C")</span>
+                    <span>Amount Due:</span>
+                    <span class="price">@amountDue.ToString("C")</span>
+                    @if (amountDue > 0)
+                    {
+                        <div>
+                            @Html.ActionLink("Pay now", "Payment", "WhatToDoNext", new { id = Model.NotificationId, area = "NotificationApplication" }, new { @class = "govuk-link" })
+                        </div>
+                    }
                 </div>
             }
 
