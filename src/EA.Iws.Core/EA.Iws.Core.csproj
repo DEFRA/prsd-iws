@@ -240,6 +240,9 @@
     <Compile Include="NotificationAssessment\AccountManagementData.cs" />
     <Compile Include="NotificationAssessment\ConfirmNumberOfShipmentsChangeData.cs" />
     <Compile Include="NotificationAssessment\ConsultationData.cs" />
+    <Compile Include="NotificationAssessment\AwaitingPaymentWorklistResult.cs" />
+    <Compile Include="NotificationAssessment\AwaitingPaymentWorklistRow.cs" />
+    <Compile Include="NotificationAssessment\AwaitingPaymentWorklistTableData.cs" />
     <Compile Include="NotificationAssessment\ExportWorklistResult.cs" />
     <Compile Include="NotificationAssessment\ExportWorklistRow.cs" />
     <Compile Include="NotificationAssessment\ExportWorklistTableData.cs" />

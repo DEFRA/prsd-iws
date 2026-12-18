@@ -1,5 +1,7 @@
 namespace EA.Iws.Web.Areas.Admin.Controllers
 {
+    using System;
+    using System.Globalization;
     using System.Linq;
     using System.Threading.Tasks;
     using System.Web.Mvc;
@@ -15,7 +17,13 @@ namespace EA.Iws.Web.Areas.Admin.Controllers
     [AuthorizeActivity(typeof(GetExportWorklist))]
     public class WorklistController : Controller
     {
+        // Amounts are stored as DECIMAL(12,2)
+        private const decimal MaximumNotificationCharge = 9999999999.99m;
+
+        private static readonly CultureInfo CurrencyCulture = CultureInfo.GetCultureInfo("en-GB");
+
         private readonly IMediator mediator;
+        private readonly AuthorizationService authorizationService;
 
         // Default export statuses
         private static readonly NotificationStatus[] DefaultExportStatuses = new[]
@@ -34,12 +42,14 @@ namespace EA.Iws.Web.Areas.Admin.Controllers
         public enum WorklistTab
         {
             Export,
-            Import
+            Import,
+            AwaitingPayment
         }
 
-        public WorklistController(IMediator mediator)
+        public WorklistController(IMediator mediator, AuthorizationService authorizationService)
         {
             this.mediator = mediator;
+            this.authorizationService = authorizationService;
         }
 
         [HttpGet]
@@ -47,9 +57,18 @@ namespace EA.Iws.Web.Areas.Admin.Controllers
             ExportWorklistFilterViewModel exportFilter, 
             ImportWorklistFilterViewModel importFilter, 
             int page = 1,
-            WorklistTab tab = WorklistTab.Export)
+            WorklistTab tab = WorklistTab.Export,
+            AwaitingPaymentFilterViewModel awaitingPaymentFilter = null)
         {
             var model = new WorklistViewModel();
+
+            // The class-level activity is also held by external users, who must not see awaiting payment data.
+            model.ShowAwaitingPaymentTab = await authorizationService.AuthorizeActivity(typeof(GetAwaitingPaymentWorklist));
+
+            if (tab == WorklistTab.AwaitingPayment && !model.ShowAwaitingPaymentTab)
+            {
+                tab = WorklistTab.Export;
+            }
 
             // Define allowed statuses for exports
             model.ExportStatuses = new[]
@@ -79,7 +98,31 @@ namespace EA.Iws.Web.Areas.Admin.Controllers
             };
 
             // ONLY load data for the active tab
-            if (tab == WorklistTab.Import)
+            if (tab == WorklistTab.AwaitingPayment)
+            {
+                model.AwaitingPaymentFilter = awaitingPaymentFilter ?? new AwaitingPaymentFilterViewModel();
+
+                decimal? notificationCharge;
+                if (TryParseNotificationCharge(model.AwaitingPaymentFilter.NotificationCharge, out notificationCharge))
+                {
+                    model.AwaitingPaymentResult = await mediator.SendAsync(new GetAwaitingPaymentWorklist
+                    {
+                        NotificationNumber = model.AwaitingPaymentFilter.NotificationNumber,
+                        Notifier = model.AwaitingPaymentFilter.Notifier,
+                        NotificationCharge = notificationCharge,
+                        PageNumber = page
+                    });
+
+                    model.AwaitingPaymentCount = model.AwaitingPaymentResult.AwaitingPaymentCount;
+                }
+                else
+                {
+                    // Nothing can match an amount that is not a number, so no search is made.
+                    model.HasInvalidNotificationCharge = true;
+                    model.AwaitingPaymentCount = await mediator.SendAsync(new GetAwaitingPaymentWorklistCount());
+                }
+            }
+            else if (tab == WorklistTab.Import)
             {
                 // Initialize import filter
                 model.ImportFilter = importFilter ?? new ImportWorklistFilterViewModel();
@@ -132,6 +175,11 @@ namespace EA.Iws.Web.Areas.Admin.Controllers
                 model.ImportResult = null;
             }
 
+            if (model.ShowAwaitingPaymentTab && tab != WorklistTab.AwaitingPayment)
+            {
+                model.AwaitingPaymentCount = await mediator.SendAsync(new GetAwaitingPaymentWorklistCount());
+            }
+
             ViewBag.CurrentTab = tab;
 
             return View(model);
@@ -147,7 +195,24 @@ namespace EA.Iws.Web.Areas.Admin.Controllers
                 { "page", 1 }
             };
 
-            if (tab == WorklistTab.Import)
+            if (tab == WorklistTab.AwaitingPayment)
+            {
+                if (!string.IsNullOrWhiteSpace(model.AwaitingPaymentFilter.NotificationNumber))
+                {
+                    routeValues.Add("awaitingPaymentFilter.NotificationNumber", model.AwaitingPaymentFilter.NotificationNumber);
+                }
+
+                if (!string.IsNullOrWhiteSpace(model.AwaitingPaymentFilter.Notifier))
+                {
+                    routeValues.Add("awaitingPaymentFilter.Notifier", model.AwaitingPaymentFilter.Notifier);
+                }
+
+                if (!string.IsNullOrWhiteSpace(model.AwaitingPaymentFilter.NotificationCharge))
+                {
+                    routeValues.Add("awaitingPaymentFilter.NotificationCharge", model.AwaitingPaymentFilter.NotificationCharge);
+                }
+            }
+            else if (tab == WorklistTab.Import)
             {
                 // Mark that the filter form has been submitted so the GET action
                 // doesn't reapply the default status filters.
@@ -197,6 +262,27 @@ namespace EA.Iws.Web.Areas.Admin.Controllers
             }
 
             return RedirectToAction("Index", routeValues);
+        }
+
+        private static bool TryParseNotificationCharge(string text, out decimal? notificationCharge)
+        {
+            notificationCharge = null;
+
+            if (string.IsNullOrWhiteSpace(text))
+            {
+                return true;
+            }
+
+            decimal amount;
+            if (!decimal.TryParse(text.Trim(), NumberStyles.Currency, CurrencyCulture, out amount)
+                || amount != decimal.Round(amount, 2)
+                || Math.Abs(amount) > MaximumNotificationCharge)
+            {
+                return false;
+            }
+
+            notificationCharge = amount;
+            return true;
         }
     }
 }

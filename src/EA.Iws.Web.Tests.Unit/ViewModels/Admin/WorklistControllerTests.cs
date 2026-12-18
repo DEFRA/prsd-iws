@@ -1,14 +1,19 @@
 ﻿namespace EA.Iws.Web.Tests.Unit.Controllers.Admin
 {
+    using System.Globalization;
     using System.Linq;
     using System.Threading.Tasks;
     using System.Web.Mvc;
+    using Core.Authorization;
+    using Core.Authorization.Permissions;
     using Core.ImportNotificationAssessment;
     using Core.NotificationAssessment;
     using EA.Iws.Web.Areas.Admin.Controllers;
     using EA.Iws.Web.Areas.Admin.ViewModels.Worklist;
+    using EA.Iws.Web.Infrastructure.Authorization;
     using FakeItEasy;
     using Prsd.Core.Mediator;
+    using Requests.Authorization;
     using Requests.ImportNotificationAssessment;
     using Requests.NotificationAssessment;
     using Xunit;
@@ -21,7 +26,173 @@
         public WorklistControllerTests()
         {
             mediator = A.Fake<IMediator>();
-            controller = new WorklistController(mediator);
+            // AuthorizationService is a thin, concrete wrapper around the mediator, so faking the
+            // AuthorizeActivity request controls what is authorized. A faked mediator denies by default.
+            controller = new WorklistController(mediator, new AuthorizationService(mediator, new RequestAuthorizationAttributeCache()));
+        }
+
+        private void AuthorizeAwaitingPayment()
+        {
+            A.CallTo(() => mediator.SendAsync(
+                A<AuthorizeActivity>.That.Matches(a => a.Activity == ImportNotificationPermissions.CanReadImportNotificationAssessment)))
+                .Returns(true);
+        }
+
+        private GetAwaitingPaymentWorklist CaptureAwaitingPaymentRequest(AwaitingPaymentWorklistResult result)
+        {
+            var captured = new GetAwaitingPaymentWorklist();
+            A.CallTo(() => mediator.SendAsync(A<IRequest<AwaitingPaymentWorklistResult>>._))
+                .Invokes((IRequest<AwaitingPaymentWorklistResult> req) =>
+                {
+                    var request = (GetAwaitingPaymentWorklist)req;
+                    captured.NotificationNumber = request.NotificationNumber;
+                    captured.Notifier = request.Notifier;
+                    captured.NotificationCharge = request.NotificationCharge;
+                    captured.PageNumber = request.PageNumber;
+                })
+                .Returns(result);
+            return captured;
+        }
+
+        [Theory]
+        [InlineData(WorklistController.WorklistTab.Export)]
+        [InlineData(WorklistController.WorklistTab.Import)]
+        public async Task Index_Get_OtherTabs_ShowAwaitingPaymentTabWithCount(WorklistController.WorklistTab tab)
+        {
+            AuthorizeAwaitingPayment();
+            A.CallTo(() => mediator.SendAsync(A<GetAwaitingPaymentWorklistCount>._)).Returns(7);
+
+            var result = await controller.Index(null, null, 1, tab) as ViewResult;
+            var model = result.Model as WorklistViewModel;
+
+            Assert.True(model.ShowAwaitingPaymentTab);
+            Assert.Equal(7, model.AwaitingPaymentCount);
+            Assert.Null(model.AwaitingPaymentResult);
+            A.CallTo(() => mediator.SendAsync(A<IRequest<AwaitingPaymentWorklistResult>>._)).MustNotHaveHappened();
+        }
+
+        [Theory]
+        [InlineData(WorklistController.WorklistTab.Export)]
+        [InlineData(WorklistController.WorklistTab.Import)]
+        [InlineData(WorklistController.WorklistTab.AwaitingPayment)]
+        public async Task Index_Get_NotAuthorizedForAwaitingPayment_HidesTabAndSendsNoAwaitingPaymentRequests(WorklistController.WorklistTab tab)
+        {
+            var result = await controller.Index(null, null, 1, tab) as ViewResult;
+            var model = result.Model as WorklistViewModel;
+
+            Assert.False(model.ShowAwaitingPaymentTab);
+            Assert.Null(model.AwaitingPaymentResult);
+            A.CallTo(() => mediator.SendAsync(A<GetAwaitingPaymentWorklistCount>._)).MustNotHaveHappened();
+            A.CallTo(() => mediator.SendAsync(A<IRequest<AwaitingPaymentWorklistResult>>._)).MustNotHaveHappened();
+        }
+
+        [Fact]
+        public async Task Index_Get_AwaitingPaymentTab_NotAuthorized_FallsBackToExportTab()
+        {
+            await controller.Index(null, null, 1, WorklistController.WorklistTab.AwaitingPayment);
+
+            Assert.Equal(WorklistController.WorklistTab.Export, controller.ViewBag.CurrentTab);
+            A.CallTo(() => mediator.SendAsync(A<IRequest<ExportWorklistResult>>._)).MustHaveHappenedOnceExactly();
+        }
+
+        [Fact]
+        public async Task Index_Get_AwaitingPaymentTab_LoadsOnlyAwaitingPaymentData()
+        {
+            AuthorizeAwaitingPayment();
+            var worklist = new AwaitingPaymentWorklistResult { TotalCount = 3, AwaitingPaymentCount = 9, PageNumber = 2, PageSize = 25 };
+            var request = CaptureAwaitingPaymentRequest(worklist);
+
+            var result = await controller.Index(null, null, 2, WorklistController.WorklistTab.AwaitingPayment) as ViewResult;
+            var model = result.Model as WorklistViewModel;
+
+            Assert.Same(worklist, model.AwaitingPaymentResult);
+            Assert.Equal(9, model.AwaitingPaymentCount);
+            Assert.Equal(WorklistController.WorklistTab.AwaitingPayment, controller.ViewBag.CurrentTab);
+            Assert.Equal(2, request.PageNumber);
+            Assert.Null(request.NotificationNumber);
+            Assert.Null(request.Notifier);
+            Assert.Null(request.NotificationCharge);
+            A.CallTo(() => mediator.SendAsync(A<IRequest<ExportWorklistResult>>._)).MustNotHaveHappened();
+            A.CallTo(() => mediator.SendAsync(A<IRequest<ImportWorklistResult>>._)).MustNotHaveHappened();
+            A.CallTo(() => mediator.SendAsync(A<GetAwaitingPaymentWorklistCount>._)).MustNotHaveHappened();
+        }
+
+        [Theory]
+        [InlineData("1450", "1450")]
+        [InlineData("1450.00", "1450")]
+        [InlineData(" £1,450.50 ", "1450.50")]
+        [InlineData("0", "0")]
+        [InlineData("-100.00", "-100")]
+        public async Task Index_Get_AwaitingPaymentTab_PassesFiltersToMediator(string enteredCharge, string expectedCharge)
+        {
+            AuthorizeAwaitingPayment();
+            var request = CaptureAwaitingPaymentRequest(new AwaitingPaymentWorklistResult());
+            var filter = new AwaitingPaymentFilterViewModel
+            {
+                NotificationNumber = "GB 0001 000001",
+                Notifier = "Exporter Ltd",
+                NotificationCharge = enteredCharge
+            };
+
+            var result = await controller.Index(null, null, 1, WorklistController.WorklistTab.AwaitingPayment, filter) as ViewResult;
+            var model = result.Model as WorklistViewModel;
+
+            Assert.Equal("GB 0001 000001", request.NotificationNumber);
+            Assert.Equal("Exporter Ltd", request.Notifier);
+            Assert.Equal(decimal.Parse(expectedCharge, CultureInfo.InvariantCulture), request.NotificationCharge);
+            Assert.False(model.HasInvalidNotificationCharge);
+            Assert.Equal(enteredCharge, model.AwaitingPaymentFilter.NotificationCharge);
+        }
+
+        [Theory]
+        [InlineData("abc")]
+        [InlineData("12.345")]
+        [InlineData("99999999999")]
+        public async Task Index_Get_AwaitingPaymentTab_InvalidCharge_ShowsErrorAndDoesNotSearch(string enteredCharge)
+        {
+            AuthorizeAwaitingPayment();
+            A.CallTo(() => mediator.SendAsync(A<GetAwaitingPaymentWorklistCount>._)).Returns(5);
+            var filter = new AwaitingPaymentFilterViewModel { NotificationCharge = enteredCharge };
+
+            var result = await controller.Index(null, null, 1, WorklistController.WorklistTab.AwaitingPayment, filter) as ViewResult;
+            var model = result.Model as WorklistViewModel;
+
+            Assert.True(model.HasInvalidNotificationCharge);
+            Assert.Null(model.AwaitingPaymentResult);
+            Assert.Equal(5, model.AwaitingPaymentCount);
+            A.CallTo(() => mediator.SendAsync(A<IRequest<AwaitingPaymentWorklistResult>>._)).MustNotHaveHappened();
+        }
+
+        [Fact]
+        public void Index_Post_AwaitingPaymentTab_RedirectsWithFilters()
+        {
+            var model = new WorklistViewModel
+            {
+                AwaitingPaymentFilter = new AwaitingPaymentFilterViewModel
+                {
+                    NotificationNumber = "GB 0001 000001",
+                    Notifier = "Exporter Ltd",
+                    NotificationCharge = "£1,450.00"
+                }
+            };
+
+            var result = controller.Index(model, WorklistController.WorklistTab.AwaitingPayment) as RedirectToRouteResult;
+
+            Assert.Equal("Index", result.RouteValues["action"]);
+            Assert.Equal(WorklistController.WorklistTab.AwaitingPayment, result.RouteValues["tab"]);
+            Assert.Equal(1, result.RouteValues["page"]);
+            Assert.Equal("GB 0001 000001", result.RouteValues["awaitingPaymentFilter.NotificationNumber"]);
+            Assert.Equal("Exporter Ltd", result.RouteValues["awaitingPaymentFilter.Notifier"]);
+            Assert.Equal("£1,450.00", result.RouteValues["awaitingPaymentFilter.NotificationCharge"]);
+        }
+
+        [Fact]
+        public void Index_Post_AwaitingPaymentTab_EmptyFilters_RedirectsToDefaultResults()
+        {
+            var result = controller.Index(new WorklistViewModel(), WorklistController.WorklistTab.AwaitingPayment) as RedirectToRouteResult;
+
+            // Only action, tab and page
+            Assert.Equal(3, result.RouteValues.Count);
         }
 
         [Fact]
