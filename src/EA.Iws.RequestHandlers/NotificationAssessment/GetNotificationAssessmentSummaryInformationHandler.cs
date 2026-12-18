@@ -6,18 +6,25 @@
     using System.Threading.Tasks;
     using Core.NotificationAssessment;
     using DataAccess;
+    using Domain.Security;
 
     internal class GetNotificationAssessmentSummaryInformationHandler : IRequestHandler<GetNotificationAssessmentSummaryInformation, NotificationAssessmentSummaryInformationData>
     {
         private readonly IwsContext context;
+        private readonly INotificationApplicationAuthorization authorization;
 
-        public GetNotificationAssessmentSummaryInformationHandler(IwsContext context)
+        public GetNotificationAssessmentSummaryInformationHandler(IwsContext context,
+            INotificationApplicationAuthorization authorization)
         {
             this.context = context;
+            this.authorization = authorization;
         }
 
         public async Task<NotificationAssessmentSummaryInformationData> HandleAsync(GetNotificationAssessmentSummaryInformation message)
         {
+            // The raw SQL below bypasses the repositories, so the caller's access to the notification is checked here.
+            await authorization.EnsureAccessAsync(message.Id);
+
             return await context.Database.SqlQuery<NotificationAssessmentSummaryInformationData>(
                 @"SELECT
                     N.[Id],
