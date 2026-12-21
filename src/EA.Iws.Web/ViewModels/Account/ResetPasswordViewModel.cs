@@ -1,5 +1,6 @@
 ﻿namespace EA.Iws.Web.ViewModels.Account
 {
+    using EA.Prsd.Core.Validation;
     using System.ComponentModel.DataAnnotations;
     using Views.Account;
 
@@ -7,6 +8,8 @@
     {
         [Required]
         [DataType(DataType.Password)]
+        [StringLength(64)]
+        [PasswordComplexity]
         [Display(Name = "Password", ResourceType = typeof(ResetPasswordResources))]
         public string Password { get; set; }
 
