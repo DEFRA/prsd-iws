@@ -8,6 +8,8 @@
 
     public class HttpClientWrapperFactory : IHttpClientWrapperFactory
     {
+        private static readonly TimeSpan AuthorizedClientTimeout = TimeSpan.FromSeconds(15);
+
         public IHttpClientWrapper CreateHttpClient(string baseUrl, HttpClientHandlerConfig config, ILogger logger)
         {
             return CreateHttpClientInternal(baseUrl, config, logger);
@@ -23,7 +25,11 @@
             var handler = HttpClientHandlerFactory.Create(config);
             var httpClient = new HttpClient(handler)
             {
-                BaseAddress = new Uri(EnsureTrailingSlash(baseUrl))
+                BaseAddress = new Uri(EnsureTrailingSlash(baseUrl)),
+
+                // Pages wait on these calls, so an unresponsive service must not hold them for
+                // the 100 second default.
+                Timeout = AuthorizedClientTimeout
             };
             httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(scheme, parameter);
             return new HttpClientWrapper(httpClient, logger);

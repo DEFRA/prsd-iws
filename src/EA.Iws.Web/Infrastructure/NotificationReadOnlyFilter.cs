@@ -12,6 +12,11 @@
 
         public override void OnActionExecuting(ActionExecutingContext filterContext)
         {
+            if (filterContext.ActionDescriptor.IsDefined(typeof(IgnoreNotificationReadOnlyFilterAttribute), true))
+            {
+                return;
+            }
+
             if (filterContext.RouteData.DataTokens != null && (string)filterContext.RouteData.DataTokens["area"] == "NotificationApplication")
             {
                 Guid notificationId;

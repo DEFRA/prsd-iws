@@ -64,6 +64,9 @@
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Index(PhysicalCharacteristicsViewModel model, bool? backToOverview = null)
         {
+            // EnumType is not posted back with the form, and the view needs it to show the enum numbers when it is re-rendered.
+            model.PhysicalCharacteristics.EnumType = typeof(PhysicalCharacteristicType);
+
             if (!ModelState.IsValid)
             {
                 if (ModelState[string.Empty] != null && ModelState[string.Empty].Errors.Count == 1)
