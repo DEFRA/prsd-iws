@@ -47,6 +47,8 @@
 
         [Required(ErrorMessageResourceType = typeof(ApplicantRegistrationResources), ErrorMessageResourceName = "PasswordRequired")]
         [DataType(DataType.Password, ErrorMessageResourceType = typeof(ApplicantRegistrationResources), ErrorMessageResourceName = "PasswordFormatValidation")]
+        [PasswordComplexity]
+        [StringLength(64)]
         [Display(Name = "Password", ResourceType = typeof(ApplicantRegistrationResources))]
         public override string Password { get; set; }
 

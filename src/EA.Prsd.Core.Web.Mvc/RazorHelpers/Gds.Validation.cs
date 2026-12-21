@@ -59,7 +59,7 @@
 
         public MvcHtmlString ValidationMessageFor<TValue>(Expression<Func<TModel, TValue>> expression)
         {
-            return htmlHelper.ValidationMessageFor(expression, null, new { @class = "govuk-error-message" }, "span");
+            return htmlHelper.ValidationMessageFor(expression, null, new { @class = "govuk-error-message", @style = "white-space: pre-wrap !important;" }, "span");
         }
 
         public MvcHtmlString ValidationMessageFor<TValue>(Expression<Func<TModel, TValue>> expression,
@@ -107,16 +107,17 @@
             foreach (var modelError in modelErrors)
             {
                 string fieldName = modelError.FieldId;
-                if (!string.IsNullOrEmpty(System.Web.Mvc.HtmlHelper.IdAttributeDotReplacement))
+                if (!string.IsNullOrEmpty(HtmlHelper.IdAttributeDotReplacement))
                 {
-                    fieldName = fieldName.Replace(".", System.Web.Mvc.HtmlHelper.IdAttributeDotReplacement);
-                    fieldName = fieldName.Replace("[", System.Web.Mvc.HtmlHelper.IdAttributeDotReplacement);
-                    fieldName = fieldName.Replace("]", System.Web.Mvc.HtmlHelper.IdAttributeDotReplacement);
+                    fieldName = fieldName.Replace(".", HtmlHelper.IdAttributeDotReplacement);
+                    fieldName = fieldName.Replace("[", HtmlHelper.IdAttributeDotReplacement);
+                    fieldName = fieldName.Replace("]", HtmlHelper.IdAttributeDotReplacement);
                 }
-                
+
                 errorListBuilder.AppendLine("<li>");
-                errorListBuilder.AppendFormat("<a href=\"#{0}\">{1}</a>", fieldName,
-                    modelError.ModelError.ErrorMessage);
+                errorListBuilder.AppendFormat("<a href=\"#{0}\" style=\"white-space: pre-wrap;\">{1}</a>",
+                                              fieldName,
+                                              modelError.ModelError.ErrorMessage);
                 errorListBuilder.AppendLine("</li>");
             }
 
