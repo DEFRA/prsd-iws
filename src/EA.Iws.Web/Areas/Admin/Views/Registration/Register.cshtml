@@ -45,7 +45,7 @@
     <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.Password)">
         @Html.Gds().LabelFor(m => m.Password)
         @Html.Gds().ValidationMessageFor(m => m.Password)
-        @Html.Gds().HintParagraph("Please check that your password has at least 8 characters and contains at least one upper case letter, one lower case letter, 1 special character and one number. The password cannot be the same as the email address.")
+        @Html.Gds().HintParagraph("Please check that your password has at least 15 characters and contains at least one upper case letter, one lower case letter, 1 special character and one number. The password cannot be the same as the email address.")
         @Html.Gds().PasswordFor(m => m.Password)
     </div>
     <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.ConfirmPassword)">

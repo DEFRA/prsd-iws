@@ -4,6 +4,7 @@
     using System.ComponentModel.DataAnnotations;
     using System.Web.Mvc;
     using Core.Notification;
+    using EA.Prsd.Core.Validation;
     using Infrastructure.Validation;
     using Web.ViewModels.Registration;
 
@@ -43,14 +44,15 @@
 
         [Required]
         [DataType(DataType.Password)]
+        [StringLength(64)]
+        [PasswordComplexity]
         [Display(Name = "Password")]
         public override string Password { get; set; }
 
         [Required]
         [DataType(DataType.Password)]
         [Display(Name = "Confirm password")]
-        [System.ComponentModel.DataAnnotations.Compare("Password",
-            ErrorMessage = "The password and confirmation password do not match")]
+        [System.ComponentModel.DataAnnotations.Compare("Password", ErrorMessage = "The password and confirmation password do not match")]
         public string ConfirmPassword { get; set; }
 
         public SelectList Areas { get; set; }
