@@ -32,6 +32,7 @@
 // Side navigation beside the page content. The navigation keeps a fixed width so
 // that on a full-width page the extra room goes to the content, not the menu.
 $iws-journey-navigation-width: 300px;
+$iws-journey-field-max-width: 630px;
 
 .iws-journey-layout {
     @include govuk-media-query($from: desktop) {
@@ -53,6 +54,19 @@ $iws-journey-navigation-width: 300px;
     @include govuk-media-query($from: desktop) {
         flex: 1 1 auto;
         min-width: 0;
+    }
+}
+
+// Field widths are percentages of the column, so on a full-width page they would
+// stretch with it. Cap them at the width of a standard GOV.UK two-thirds column.
+// :where() keeps the specificity below a single class, so the narrower
+// govuk-input--width-* classes still win.
+:where(.iws-journey-layout__content) {
+    input,
+    select,
+    textarea,
+    .select2-container {
+        max-width: $iws-journey-field-max-width;
     }
 }
 
