@@ -68,6 +68,37 @@ $iws-journey-field-max-width: 630px;
     .select2-container {
         max-width: $iws-journey-field-max-width;
     }
+
+    // Same cap for running text, to keep lines at a readable length.
+    p,
+    li,
+    label,
+    legend,
+    details,
+    .govuk-hint,
+    .form-hint,
+    .panel,
+    .multiple-choice,
+    .govuk-warning-text,
+    .hgroup,
+    #dvOrgNameDesction,
+    h1,
+    h2,
+    h3,
+    h4,
+    hr {
+        max-width: $iws-journey-field-max-width;
+    }
+
+    // A rule narrower than its container would otherwise be centred.
+    hr {
+        margin-left: 0;
+    }
+
+    // Hints here are often spans; the legacy .form-hint they replaced was a block.
+    .govuk-hint {
+        display: block;
+    }
 }
 
 @media (min-width: 641px) {
