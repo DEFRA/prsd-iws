@@ -18,7 +18,7 @@
     <thead>
         <tr>
             <th colspan="@headerColspan">
-                <h2 class="heading-medium">@(Model.NotificationType == NotificationType.Recovery ? "Recovery operation" : "Disposal operation")</h2>
+                <h2 class="govuk-heading-m">@(Model.NotificationType == NotificationType.Recovery ? "Recovery operation" : "Disposal operation")</h2>
             </th>
         </tr>
     </thead>
@@ -36,7 +36,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("OperationCodes", "WasteOperations", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">@operationCodesLabel</span>
+                        <span class="govuk-visually-hidden">@operationCodesLabel</span>
                     </a>
                 </td>
             }
@@ -56,7 +56,7 @@
                     <td class="change govuk-link">
                         <a href="@Url.Action("RecoveryPreconsent", "Facility", new { id, backToOverview = true })">
                             Change
-                            <span class="screen-reader-text">Pre-consented facility</span>
+                            <span class="govuk-visually-hidden">Pre-consented facility</span>
                         </a>
                     </td>
                 }
@@ -75,7 +75,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("TechnologyEmployed", "WasteOperations", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Technology employed</span>
+                        <span class="govuk-visually-hidden">Technology employed</span>
                     </a>
                 </td>
             }
@@ -93,7 +93,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Index", "ReasonForExport", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Reason for export</span>
+                        <span class="govuk-visually-hidden">Reason for export</span>
                     </a>
                 </td>
             }

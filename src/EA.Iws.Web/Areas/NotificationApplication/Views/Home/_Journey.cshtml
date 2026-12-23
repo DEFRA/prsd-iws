@@ -16,7 +16,7 @@
     <thead>
         <tr>
             <th colspan="@headerColspan">
-                <h2 class="heading-medium">The journey</h2>
+                <h2 class="govuk-heading-m">The journey</h2>
             </th>
         </tr>
     </thead>
@@ -34,7 +34,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Index", "StateOfExport", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Export route</span>
+                        <span class="govuk-visually-hidden">Export route</span>
                     </a>
                 </td>
             }
@@ -52,7 +52,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Index", "StateOfImport", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Import route</span>
+                        <span class="govuk-visually-hidden">Import route</span>
                     </a>
                 </td>
             }
@@ -70,7 +70,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Summary", "TransportRoute", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Transits (Optional)</span>
+                        <span class="govuk-visually-hidden">Transits (Optional)</span>
                     </a>
                 </td>
             }
@@ -88,7 +88,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Index", "CustomsOffice", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Customs office</span>
+                        <span class="govuk-visually-hidden">Customs office</span>
                     </a>
                 </td>
             }

@@ -20,7 +20,7 @@
         <p>@WasteRecoveryResources.Desc2</p>        
 
         <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.ProvidedBy)">
-            <h2 class="heading-small">@WasteRecoveryResources.Header2</h2>
+            <h2 class="govuk-heading-s">@WasteRecoveryResources.Header2</h2>
             @Html.Gds().ValidationMessageFor(m => m.ProvidedBy)
             <div class="govuk-radios__item">
                 @Html.RadioButtonFor(m => m.ProvidedBy, ProvidedBy.Notifier, new { @class = "govuk-radios__input", @id = "rdoNotifier" })

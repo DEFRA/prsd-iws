@@ -2,71 +2,139 @@
 @using EA.Iws.Web.Infrastructure
 @model EA.Iws.Core.Notification.NotificationApplicationCompletionProgress
 
-<p>
-    <span class="number">@Model.NotificationNumber</span>
-</p>
-
-<p>
-    @Html.Navigation().Link("Notification overview", false, "Index", "Home", "NotificationApplication")
-</p>
-
-<span>Organisations involved</span>
-@Html.Navigation().Link("Exporter - notifier", Model.HasExporter, "Index", "Exporter", "NotificationApplication")
-@Html.Navigation().Link("Waste generator - producer", Model.HasProducer, "List", "Producer", "NotificationApplication", additionalActiveActionNames: new[] { "Add", "Edit", "CopyFromExporter", "Remove" })
-@Html.Navigation().Link("Site of export", Model.HasSiteOfExport, "SiteOfExport", "Producer", "NotificationApplication")
-@Html.Navigation().Link("Importer - consignee", Model.HasImporter, "Index", "Importer", "NotificationApplication")
-@Html.Navigation().Link(Model.NotificationType + " facility", Model.HasFacility, "MarkInterimStatus", "Facility", "NotificationApplication", additionalActiveActionNames: new[] { "Add", "Edit", "CopyFromImporter", "Remove" })
-@Html.Navigation().Link("Actual site of " + Model.NotificationType.ToString().ToLowerInvariant(), Model.HasActualSiteOfTreatment, "SiteOfTreatment", "Facility", "NotificationApplication")
-
-<span>@Model.NotificationType operation</span>
-@if (Model.NotificationType == NotificationType.Recovery)
-{
-    @Html.Navigation().Link("Pre-consent facility", Model.HasPreconsentedInformation, "RecoveryPreconsent", "Facility", "NotificationApplication")
-}
-@Html.Navigation().Link(Model.NotificationType + " codes", Model.HasOperationCodes, "OperationCodes", "WasteOperations", "NotificationApplication", additionalActiveActionNames: new[] { "RecoveryCodes", "DisposalCodes" })
-@Html.Navigation().Link("Technology employed", Model.HasTechnologyEmployed, "TechnologyEmployed", "WasteOperations", "NotificationApplication")
-@Html.Navigation().Link("Reason for export", Model.HasReasonForExport, "Index", "ReasonForExport", "NotificationApplication")
-
-<span>The transportation</span>
-@Html.Navigation().Link("Intended carrier", Model.HasCarrier, "List", "Carrier", "NotificationApplication", additionalActiveActionNames: new[] { "Add", "Edit" })
-@Html.Navigation().Link("Means of transport", Model.HasMeansOfTransport, "Index", "MeansOfTransport", "NotificationApplication")
-@Html.Navigation().Link("Packaging types", Model.HasPackagingInfo, "Index", "PackagingTypes", "NotificationApplication")
-@Html.Navigation().Link("Special handling", Model.HasSpecialHandlingRequirements, "Index", "SpecialHandling", "NotificationApplication")
-
-<span>The journey</span>
-@Html.Navigation().Link("Transport route export", Model.HasStateOfExport, "Index", "StateOfExport", "NotificationApplication")
-@Html.Navigation().Link("Transport route import", Model.HasStateOfImport, "Index", "StateOfImport", "NotificationApplication")
-@Html.Navigation().Link("Transport route transits", Model.HasTransitState, "Summary", "TransportRoute", "NotificationApplication", new []
-{
-    new Tuple<string, string>("TransitState", "Index") 
-})
-@Html.Navigation().Link("Customs office", Model.HasCustomsOfficeSelections, "Index", "CustomsOffice", "NotificationApplication", new[]
-{
-    new Tuple<string, string>("CustomsOffice", "NoCustomsOffice"),
-    new Tuple<string, string>("ExitCustomsOffice", "Index"),
-    new Tuple<string, string>("EntryCustomsOffice", "Index") 
-})
-
-<span>Amounts and dates</span>
-@Html.Navigation().Link("Intended shipments", Model.HasShipmentInfo, "Index", "Shipment", "NotificationApplication")
-
-<span>Classify your waste</span>
-@Html.Navigation().Link("Chemical composition", Model.HasWasteType, "Index", "ChemicalComposition", "NotificationApplication", additionalActiveActionNames: new[] { "OtherWaste", "OtherWasteAdditionalInformation", "RdfSrf", "RdfSrfContinued", "Wood", "WoodContinued" })
-@Html.Navigation().Link("Process of generation", Model.HasWasteGenerationProcess, "Index", "WasteGenerationProcess", "NotificationApplication")
-@Html.Navigation().Link("Physical characteristics", Model.HasPhysicalCharacteristics, "Index", "PhysicalCharacteristics", "NotificationApplication")
-
-<span>Waste codes</span>
-@Html.Navigation().Link("Basel or OECD code", Model.HasBaselOecdCode, "Index", "BaselOecdCode", "NotificationApplication")
-@Html.Navigation().Link("LoW codes", Model.HasEwcCodes, "Index", "EwcCode", "NotificationApplication")
-@Html.Navigation().Link("Y codes", Model.HasYCodes, "Index", "YCode", "NotificationApplication")
-@Html.Navigation().Link("H or HP codes", Model.HasHCodes, "Index", "HCode", "NotificationApplication")
-@Html.Navigation().Link("UN classes", Model.HasUnClasses, "Index", "UnClass", "NotificationApplication")
-@Html.Navigation().Link("UN numbers", Model.HasUnNumbers, "Index", "UnNumber", "NotificationApplication")
-@Html.Navigation().Link("Other codes", Model.HasOtherCodes, "Index", "CustomWasteCode", "NotificationApplication")
-
-@if (Model.NotificationType == NotificationType.Recovery)
-{
-    <span>Waste recovery</span>
-    @Html.Navigation().Link("Recovery information", Model.HasRecoveryData, "Index", "WasteRecovery", "NotificationApplication", additionalActiveActionNames: new[] { "DisposalMethod", "RecoveryValues" })
-}
-<em></em>
+<nav class="iws-side-navigation" aria-label="Notification sections">
+    <p class="iws-side-navigation__number">@Model.NotificationNumber</p>
+    <ul class="iws-side-navigation__list">
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Notification overview", false, "Index", "Home", "NotificationApplication")
+        </li>
+    </ul>
+    <h2 class="iws-side-navigation__title">Organisations involved</h2>
+    <ul class="iws-side-navigation__list">
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Exporter - notifier", Model.HasExporter, "Index", "Exporter", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Waste generator - producer", Model.HasProducer, "List", "Producer", "NotificationApplication", additionalActiveActionNames: new[] { "Add", "Edit", "CopyFromExporter", "Remove" })
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Site of export", Model.HasSiteOfExport, "SiteOfExport", "Producer", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Importer - consignee", Model.HasImporter, "Index", "Importer", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link(Model.NotificationType + " facility", Model.HasFacility, "MarkInterimStatus", "Facility", "NotificationApplication", additionalActiveActionNames: new[] { "Add", "Edit", "CopyFromImporter", "Remove" })
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Actual site of " + Model.NotificationType.ToString().ToLowerInvariant(), Model.HasActualSiteOfTreatment, "SiteOfTreatment", "Facility", "NotificationApplication")
+        </li>
+    </ul>
+    <h2 class="iws-side-navigation__title">@Model.NotificationType operation</h2>
+    <ul class="iws-side-navigation__list">
+        @if (Model.NotificationType == NotificationType.Recovery)
+        {
+            <li class="iws-side-navigation__item">
+                @Html.Navigation().Link("Pre-consent facility", Model.HasPreconsentedInformation, "RecoveryPreconsent", "Facility", "NotificationApplication")
+            </li>
+        }
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link(Model.NotificationType + " codes", Model.HasOperationCodes, "OperationCodes", "WasteOperations", "NotificationApplication", additionalActiveActionNames: new[] { "RecoveryCodes", "DisposalCodes" })
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Technology employed", Model.HasTechnologyEmployed, "TechnologyEmployed", "WasteOperations", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Reason for export", Model.HasReasonForExport, "Index", "ReasonForExport", "NotificationApplication")
+        </li>
+    </ul>
+    <h2 class="iws-side-navigation__title">The transportation</h2>
+    <ul class="iws-side-navigation__list">
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Intended carrier", Model.HasCarrier, "List", "Carrier", "NotificationApplication", additionalActiveActionNames: new[] { "Add", "Edit" })
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Means of transport", Model.HasMeansOfTransport, "Index", "MeansOfTransport", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Packaging types", Model.HasPackagingInfo, "Index", "PackagingTypes", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Special handling", Model.HasSpecialHandlingRequirements, "Index", "SpecialHandling", "NotificationApplication")
+        </li>
+    </ul>
+    <h2 class="iws-side-navigation__title">The journey</h2>
+    <ul class="iws-side-navigation__list">
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Transport route export", Model.HasStateOfExport, "Index", "StateOfExport", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Transport route import", Model.HasStateOfImport, "Index", "StateOfImport", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Transport route transits", Model.HasTransitState, "Summary", "TransportRoute", "NotificationApplication", new []
+            {
+            new Tuple<string, string>("TransitState", "Index")
+            })
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Customs office", Model.HasCustomsOfficeSelections, "Index", "CustomsOffice", "NotificationApplication", new[]
+            {
+            new Tuple<string, string>("CustomsOffice", "NoCustomsOffice"),
+            new Tuple<string, string>("ExitCustomsOffice", "Index"),
+            new Tuple<string, string>("EntryCustomsOffice", "Index")
+            })
+        </li>
+    </ul>
+    <h2 class="iws-side-navigation__title">Amounts and dates</h2>
+    <ul class="iws-side-navigation__list">
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Intended shipments", Model.HasShipmentInfo, "Index", "Shipment", "NotificationApplication")
+        </li>
+    </ul>
+    <h2 class="iws-side-navigation__title">Classify your waste</h2>
+    <ul class="iws-side-navigation__list">
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Chemical composition", Model.HasWasteType, "Index", "ChemicalComposition", "NotificationApplication", additionalActiveActionNames: new[] { "OtherWaste", "OtherWasteAdditionalInformation", "RdfSrf", "RdfSrfContinued", "Wood", "WoodContinued" })
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Process of generation", Model.HasWasteGenerationProcess, "Index", "WasteGenerationProcess", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Physical characteristics", Model.HasPhysicalCharacteristics, "Index", "PhysicalCharacteristics", "NotificationApplication")
+        </li>
+    </ul>
+    <h2 class="iws-side-navigation__title">Waste codes</h2>
+    <ul class="iws-side-navigation__list">
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Basel or OECD code", Model.HasBaselOecdCode, "Index", "BaselOecdCode", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("LoW codes", Model.HasEwcCodes, "Index", "EwcCode", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Y codes", Model.HasYCodes, "Index", "YCode", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("H or HP codes", Model.HasHCodes, "Index", "HCode", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("UN classes", Model.HasUnClasses, "Index", "UnClass", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("UN numbers", Model.HasUnNumbers, "Index", "UnNumber", "NotificationApplication")
+        </li>
+        <li class="iws-side-navigation__item">
+            @Html.Navigation().Link("Other codes", Model.HasOtherCodes, "Index", "CustomWasteCode", "NotificationApplication")
+        </li>
+    </ul>
+    @if (Model.NotificationType == NotificationType.Recovery)
+    {
+        <h2 class="iws-side-navigation__title">Waste recovery</h2>
+        <ul class="iws-side-navigation__list">
+            <li class="iws-side-navigation__item">
+                @Html.Navigation().Link("Recovery information", Model.HasRecoveryData, "Index", "WasteRecovery", "NotificationApplication", additionalActiveActionNames: new[] { "DisposalMethod", "RecoveryValues" })
+            </li>
+        </ul>
+    }
+</nav>

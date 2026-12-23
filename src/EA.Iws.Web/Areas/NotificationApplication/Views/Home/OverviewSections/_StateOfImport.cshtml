@@ -4,20 +4,20 @@
     <div class="overview-block-element">
         @if (Model.IsStateOfImportCompleted)
         {
-            <div class="grid-row">
-                <div class="column-half">
+            <div class="govuk-grid-row">
+                <div class="govuk-grid-column-one-half">
                     Entry point:
                 </div>
-                <div class="column-half">
+                <div class="govuk-grid-column-one-half">
                     @Html.DisplayFor(m => m.StateOfImportData.EntryPoint.Name),
                     @Html.DisplayFor(m => m.StateOfImportData.Country.Name)
                 </div>
             </div>
-            <div class="grid-row">
-                <div class="column-half">
+            <div class="govuk-grid-row">
+                <div class="govuk-grid-column-one-half">
                     Competent authority:
                 </div>
-                <div class="column-half">
+                <div class="govuk-grid-column-one-half">
                     @Html.DisplayFor(m => m.StateOfImportData.CompetentAuthority.Code)
                     - 
                     @Html.DisplayFor(m => m.StateOfImportData.CompetentAuthority.Name)

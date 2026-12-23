@@ -2,12 +2,12 @@
     Layout = "~/Views/Shared/_Layout.GovUK.Sections.cshtml";
 }
 
-<div class="grid-row">
-    <aside id="form-menu" class="column-third form-status">
+<div class="iws-journey-layout">
+    <aside class="iws-journey-layout__navigation">
         @Html.Action("_Navigation", "Home")
     </aside>
 
-    <div class="column-two-thirds">
+    <div class="iws-journey-layout__content">
         @RenderBody()
     </div>
 </div>

@@ -21,7 +21,7 @@
     <thead>
         <tr>
             <th colspan="@headerColspan">
-                <h2 class="heading-medium">Organisations involved</h2>
+                <h2 class="govuk-heading-m">Organisations involved</h2>
             </th>
         </tr>
     </thead>
@@ -39,7 +39,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Index", "Exporter", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Exporter</span>
+                        <span class="govuk-visually-hidden">Exporter</span>
                     </a>
                 </td>
             }
@@ -57,7 +57,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("List", "Producer", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Producers</span>
+                        <span class="govuk-visually-hidden">Producers</span>
                     </a>
                 </td>
             }
@@ -75,7 +75,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("SiteOfExport", "Producer", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Site of export</span>
+                        <span class="govuk-visually-hidden">Site of export</span>
                     </a>
                 </td>
             }
@@ -93,7 +93,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Index", "Importer", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Importer</span>
+                        <span class="govuk-visually-hidden">Importer</span>
                     </a>
                 </td>
             }
@@ -111,7 +111,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("MarkInterimStatus", "Facility", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">@facilityLabel</span>
+                        <span class="govuk-visually-hidden">@facilityLabel</span>
                     </a>
                 </td>
             }
@@ -129,7 +129,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("SiteOfTreatment", "Facility", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">@siteLabel</span>
+                        <span class="govuk-visually-hidden">@siteLabel</span>
                     </a>
                 </td>
             }

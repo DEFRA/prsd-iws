@@ -6,9 +6,9 @@
     {
         if (Model.ChemicalComposition.ChemicalCompositionType != ChemicalComposition.Other)
         {
-            <div class="overview-block-element grid-row">
-                <div class="column-third">Type:</div>
-                <div class="column-two-thirds">
+            <div class="overview-block-element govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Type:</div>
+                <div class="govuk-grid-column-two-thirds">
                     @Html.DisplayFor(m => m.ChemicalComposition.ChemicalCompositionType)
                 </div>
             </div>
@@ -17,18 +17,18 @@
         {
             if (Model.ChemicalComposition.WasteCategoryType.HasValue)
             {
-                <div class="overview-block-element grid-row">
-                    <div class="column-third">Type:</div>
-                    <div class="column-two-thirds">
+                <div class="overview-block-element govuk-grid-row">
+                    <div class="govuk-grid-column-one-third">Type:</div>
+                    <div class="govuk-grid-column-two-thirds">
                         @Html.DisplayFor(m => m.ChemicalComposition.ChemicalCompositionType) - @EA.Prsd.Core.Helpers.EnumHelper.GetDisplayName(Model.ChemicalComposition.WasteCategoryType.Value)
                     </div>
                 </div>
             }
             else
             {
-                <div class="overview-block-element grid-row">
-                    <div class="column-third">Type:</div>
-                    <div class="column-two-thirds">
+                <div class="overview-block-element govuk-grid-row">
+                    <div class="govuk-grid-column-one-third">Type:</div>
+                    <div class="govuk-grid-column-two-thirds">
                         @Html.DisplayFor(m => m.ChemicalComposition.ChemicalCompositionType)
                     </div>
                 </div>
@@ -37,25 +37,25 @@
 
         if (!string.IsNullOrWhiteSpace(Model.ChemicalComposition.ChemicalCompositionName))
         {
-            <div class="overview-block-element grid-row">
-                <div class="column-third">Name:</div>
-                <div class="column-two-thirds">@Html.DisplayFor(m => m.ChemicalComposition.ChemicalCompositionName)</div>
+            <div class="overview-block-element govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Name:</div>
+                <div class="govuk-grid-column-two-thirds">@Html.DisplayFor(m => m.ChemicalComposition.ChemicalCompositionName)</div>
             </div>
         }
 
         if (!string.IsNullOrWhiteSpace(Model.ChemicalComposition.ChemicalCompositionDescription) && Model.ChemicalComposition.ChemicalCompositionType != ChemicalComposition.Wood)
         {
-            <div class="overview-block-element grid-row">
-                <div class="column-third">Description:</div>
-                <div class="column-two-thirds">@Html.DisplayFor(m => m.ChemicalComposition.ChemicalCompositionDescription)</div>
+            <div class="overview-block-element govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Description:</div>
+                <div class="govuk-grid-column-two-thirds">@Html.DisplayFor(m => m.ChemicalComposition.ChemicalCompositionDescription)</div>
             </div>
         }
 
         if (!string.IsNullOrWhiteSpace(Model.ChemicalComposition.WoodTypeDescription) && Model.ChemicalComposition.ChemicalCompositionType == ChemicalComposition.Wood)
         {
-            <div class="overview-block-element grid-row">
-                <div class="column-third">Description:</div>
-                <div class="column-two-thirds">@Model.ChemicalComposition.WoodTypeDescription</div>
+            <div class="overview-block-element govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Description:</div>
+                <div class="govuk-grid-column-two-thirds">@Model.ChemicalComposition.WoodTypeDescription</div>
             </div>
         }
 
@@ -108,41 +108,41 @@
 
         if (!string.IsNullOrWhiteSpace(Model.WasteComponentTypesDescription))
         {
-            <div class="overview-block-element grid-row">
-                <div class="column-third">Contains:</div>
-                <div class="column-two-thirds">@Model.WasteComponentTypesDescription</div>
+            <div class="overview-block-element govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Contains:</div>
+                <div class="govuk-grid-column-two-thirds">@Model.WasteComponentTypesDescription</div>
             </div>
         }
 
         if (!string.IsNullOrWhiteSpace(Model.ChemicalComposition.OtherWasteTypeDescription))
         {
-            <div class="overview-block-element grid-row">
-                <div class="column-third">Description:</div>
-                <div class="column-two-thirds">@Model.ChemicalComposition.OtherWasteTypeDescription</div>
+            <div class="overview-block-element govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Description:</div>
+                <div class="govuk-grid-column-two-thirds">@Model.ChemicalComposition.OtherWasteTypeDescription</div>
             </div>
         }
 
         if (!string.IsNullOrWhiteSpace(Model.ChemicalComposition.EnergyInformation))
         {
-            <div class="overview-block-element grid-row">
-                <div class="column-third">Energy efficiency:</div>
-                <div class="column-two-thirds">@Model.ChemicalComposition.EnergyInformation</div>
+            <div class="overview-block-element govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Energy efficiency:</div>
+                <div class="govuk-grid-column-two-thirds">@Model.ChemicalComposition.EnergyInformation</div>
             </div>
         }
 
         if (!string.IsNullOrWhiteSpace(Model.ChemicalComposition.FurtherInformation))
         {
-            <div class="overview-block-element grid-row">
-                <div class="column-third">Further details:</div>
-                <div class="column-two-thirds">@Model.ChemicalComposition.FurtherInformation</div>
+            <div class="overview-block-element govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Further details:</div>
+                <div class="govuk-grid-column-two-thirds">@Model.ChemicalComposition.FurtherInformation</div>
             </div>
         }
 
         if (Model.ChemicalComposition.HasAnnex)
         {
-            <div class="overview-block-element grid-row">
-                <div class="column-third">Further details:</div>
-                <div class="column-two-thirds">To be provided in a separate annex</div>
+            <div class="overview-block-element govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Further details:</div>
+                <div class="govuk-grid-column-two-thirds">To be provided in a separate annex</div>
             </div>
         }
 

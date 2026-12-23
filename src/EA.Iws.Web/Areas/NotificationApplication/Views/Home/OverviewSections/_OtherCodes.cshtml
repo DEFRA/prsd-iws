@@ -3,9 +3,9 @@
 <div class="overview-block">
     @if (Model.AreOtherCodesCompleted)
     {
-        <div class="overview-block-element grid-row">
-            <div class="column-third">Other code:</div>
-            <div class="column-two-thirds">
+        <div class="overview-block-element govuk-grid-row">
+            <div class="govuk-grid-column-one-third">Other code:</div>
+            <div class="govuk-grid-column-two-thirds">
                 @if (Model.OtherCodes.First().IsNotApplicable)
                 {
                     <text>Not applicable</text>
@@ -16,9 +16,9 @@
                 }
             </div>
         </div>
-        <div class="overview-block-element grid-row">
-            <div class="column-third">National code in country of export:</div>
-            <div class="column-two-thirds">
+        <div class="overview-block-element govuk-grid-row">
+            <div class="govuk-grid-column-one-third">National code in country of export:</div>
+            <div class="govuk-grid-column-two-thirds">
                 @if (Model.NationExportCode.First().IsNotApplicable)
                 {
                     <text>Not applicable</text>
@@ -29,9 +29,9 @@
                 }
             </div>
         </div>
-        <div class="overview-block-element grid-row">
-            <div class="column-third">National code in country of import:</div>
-            <div class="column-two-thirds">
+        <div class="overview-block-element govuk-grid-row">
+            <div class="govuk-grid-column-one-third">National code in country of import:</div>
+            <div class="govuk-grid-column-two-thirds">
                 @if (Model.NationImportCode.First().IsNotApplicable)
                 {
                     <text>Not applicable</text>
@@ -42,9 +42,9 @@
                 }
             </div>
         </div>
-        <div class="overview-block-element grid-row">
-            <div class="column-third">Customs code(s):</div>
-            <div class="column-two-thirds">
+        <div class="overview-block-element govuk-grid-row">
+            <div class="govuk-grid-column-one-third">Customs code(s):</div>
+            <div class="govuk-grid-column-two-thirds">
                 @if (Model.CustomCodes.First().IsNotApplicable)
                 {
                     <text>Not applicable</text>

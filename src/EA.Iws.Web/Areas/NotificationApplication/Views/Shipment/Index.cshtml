@@ -16,8 +16,8 @@
 
     <h1 class="govuk-heading-l">@ShipmentResources.HeaderNumber</h1>
     @Html.Gds().HintSpan(ShipmentResources.NumberHint)
-    <div class="grid-row">
-        <div class="column-half">
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
             <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.NumberOfShipments)">
                 @Html.Gds().LabelFor(m => m.NumberOfShipments)
                 @Html.Gds().ValidationMessageFor(m => m.NumberOfShipments)
@@ -55,15 +55,15 @@
     <hr>
     <h1 class="govuk-heading-m">@ShipmentResources.HeaderQty</h1>
     @Html.Gds().HintSpan(ShipmentResources.NumberHint)
-    <div class="grid-row">
-        <div class="column-half">
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
             <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.Quantity)">
                 @Html.Gds().LabelFor(m => m.Quantity)
                 @Html.Gds().ValidationMessageFor(m => m.Quantity)
                 @Html.Gds().TextBoxFor(m => m.Quantity)
             </div>
         </div>
-        <div class="column-half">
+        <div class="govuk-grid-column-one-half">
             <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.Units)">
                 @Html.Gds().LabelFor(m => m.Units)
                 @Html.Gds().ValidationMessageFor(m => m.Units)
@@ -75,12 +75,12 @@
     <hr>
     <h1 class="govuk-heading-m">@ShipmentResources.HeaderDates</h1>
 
-    <div class="grid-row">
-        <div class="column-half">
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
             <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.StartDay) @Html.Gds().FormGroupClass(m => m.StartMonth) @Html.Gds().FormGroupClass(m => m.StartYear)">
                 <fieldset class="govuk-fieldset" role="group" aria-describedby="dob-hint">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-                        <span class="form-label">@ShipmentResources.FirstDeparture</span>
+                        <span class="govuk-label">@ShipmentResources.FirstDeparture</span>
                     </legend>
                     <div id="dob-hint" class="govuk-hint">
                         @Html.Gds().HintParagraph(ShipmentResources.FirstDepartureDateHint)
@@ -118,11 +118,11 @@
             </div>
         </div>
 
-        <div class="column-half">
+        <div class="govuk-grid-column-one-half">
             <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.EndDay) @Html.Gds().FormGroupClass(m => m.EndMonth) @Html.Gds().FormGroupClass(m => m.EndYear)">
                 <fieldset class="govuk-fieldset" role="group" aria-describedby="dob-hint">
                     <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-                        <span class="form-label">@ShipmentResources.LastDeparture</span>
+                        <span class="govuk-label">@ShipmentResources.LastDeparture</span>
                     </legend>
                     <div id="dob-hint" class="govuk-hint">
                         @Html.Gds().HintParagraph(ShipmentResources.LastDepartureDateHint)

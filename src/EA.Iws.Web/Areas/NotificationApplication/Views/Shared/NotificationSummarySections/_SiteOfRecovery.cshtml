@@ -2,8 +2,8 @@
            
 @if (Model.HasActualSiteOfTreatment)
 {
-    <div class="grid-row">
-        <div class="column-half">
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
             <dl>
                 <dt>Organisation name:</dt>
                 <dd>@Html.DisplayFor(m => m.Facilities.Single(f => f.IsActualSiteOfTreatment).Business.Name)</dd>
@@ -12,7 +12,7 @@
                 <dd>@Html.DisplayFor(m => m.Facilities.Single(f => f.IsActualSiteOfTreatment).Address)</dd>
             </dl>
         </div>
-        <div class="column-half">
+        <div class="govuk-grid-column-one-half">
             <dl>
                 <dt>Organisation type:</dt>
                 <dd>@EA.Prsd.Core.Helpers.EnumHelper.GetDisplayName(Model.Facilities.Single(f => f.IsActualSiteOfTreatment).Business.BusinessType)</dd>

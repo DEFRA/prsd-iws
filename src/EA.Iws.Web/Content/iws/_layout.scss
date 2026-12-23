@@ -8,6 +8,54 @@
     padding-top: 0px;
 }
 
+// Full-width page for journeys with a side navigation, so the content is not
+// squeezed into the default 960px. Applied alongside .govuk-width-container via
+// ViewContext.ViewData["WidthContainerClass"]; keeps the standard GOV.UK gutters.
+.iws-width-container--full {
+    max-width: none;
+    margin-right: $govuk-gutter-half;
+    margin-left: $govuk-gutter-half;
+
+    @include govuk-media-query($from: tablet) {
+        margin-right: $govuk-gutter;
+        margin-left: $govuk-gutter;
+    }
+
+    // The legacy #content rule in themes/base/site.css caps main at 960px and
+    // adds its own gutters; the container already provides both.
+    #content {
+        max-width: none;
+        margin: 0;
+    }
+}
+
+// Side navigation beside the page content. The navigation keeps a fixed width so
+// that on a full-width page the extra room goes to the content, not the menu.
+$iws-journey-navigation-width: 300px;
+
+.iws-journey-layout {
+    @include govuk-media-query($from: desktop) {
+        display: flex;
+        align-items: flex-start;
+    }
+}
+
+.iws-journey-layout__navigation {
+    margin-top: govuk-spacing(8);
+
+    @include govuk-media-query($from: desktop) {
+        flex: 0 0 $iws-journey-navigation-width;
+        margin-right: $govuk-gutter;
+    }
+}
+
+.iws-journey-layout__content {
+    @include govuk-media-query($from: desktop) {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+}
+
 @media (min-width: 641px) {
     .phase-banner .phase-tag {
         font-size: 16px;

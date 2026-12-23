@@ -32,25 +32,25 @@
     </header>
 
     <fieldset>
-        <legend class="visuallyhidden">@AddEditFacilityResources.FacilityDetails</legend>
+        <legend class="govuk-visually-hidden">@AddEditFacilityResources.FacilityDetails</legend>
         @Html.EditorFor(m => m.Business)
     </fieldset>
 
-    <h2 class="heading-medium">@AddEditFacilityResources.Address</h2>
+    <h2 class="govuk-heading-m">@AddEditFacilityResources.Address</h2>
     <hr />
     @Html.Gds().HintParagraph(string.Format(AddEditFacilityResources.AddressDescription, facilityType))
 
     <fieldset>
-        <legend class="visuallyhidden">@AddEditFacilityResources.Address</legend>
+        <legend class="govuk-visually-hidden">@AddEditFacilityResources.Address</legend>
         @Html.EditorFor(m => m.Address)
     </fieldset>
 
-    <h2 class="heading-medium">@AddEditFacilityResources.Contact</h2>
+    <h2 class="govuk-heading-m">@AddEditFacilityResources.Contact</h2>
     <hr />
     @Html.Gds().HintParagraph(string.Format(AddEditFacilityResources.ContactDescription, facilityType))
 
     <fieldset>
-        <legend class="visuallyhidden">@AddEditFacilityResources.Contact</legend>
+        <legend class="govuk-visually-hidden">@AddEditFacilityResources.Contact</legend>
         @Html.EditorFor(m => m.Contact)
     </fieldset>
 

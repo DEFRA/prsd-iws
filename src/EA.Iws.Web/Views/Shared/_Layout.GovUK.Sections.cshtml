@@ -57,7 +57,7 @@
     @RenderSection("scripts", required: false)
 }
 
-<div class="govuk-width-container">
+<div class="govuk-width-container @ViewContext.ViewData["WidthContainerClass"]">
     @Html.Partial("_FeedbackBanner")
     @Html.Partial("_IwsMessageBanner")
     <main id="content" class="govuk-main-wrapper app-main-class">

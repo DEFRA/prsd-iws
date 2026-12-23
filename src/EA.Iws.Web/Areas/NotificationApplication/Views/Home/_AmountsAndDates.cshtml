@@ -13,14 +13,14 @@
     <thead>
         <tr>
             <th colspan="@headerColspan">
-                <h2 class="heading-medium">Amounts and dates</h2>
+                <h2 class="govuk-heading-m">Amounts and dates</h2>
             </th>
             @if (ViewBag.CanEditNotification)
             {
                 <th class="govuk-link change-link">
                     <a href="@Url.Action("Index", "Shipment", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Amounts and dates</span>
+                        <span class="govuk-visually-hidden">Amounts and dates</span>
                     </a>
                 </th>
             }

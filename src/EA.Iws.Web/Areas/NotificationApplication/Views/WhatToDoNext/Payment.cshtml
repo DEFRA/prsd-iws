@@ -15,8 +15,8 @@
     nfi.CurrencyGroupSeparator = string.Empty;
 }
 
-<div class="grid-row">
-    <div class="column-two-thirds">
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
 
         <header class="hgroup">
             <h1 class="govuk-heading-l">@Resources.MainHeading</h1>
@@ -33,15 +33,15 @@
             </div>
         }
 
-        <div class="grid-row">
-            <div class="column-half">
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-one-half">
                 <div class="noti-price">
                     <span class="text">Notification<br />charges</span>
                     <span class="price">@Html.Raw(Model.Charge.ToString("C2", nfi))</span>
                 </div>
             </div>
 
-            <div class="column-half">
+            <div class="govuk-grid-column-one-half">
                 <div class="noti-price">
                     <span class="text">Amount<br />paid</span>
                     <span class="price">@Html.Raw(Model.AmountPaid.ToString("C2", nfi))</span>
@@ -173,7 +173,7 @@
     </div>
 </dl>
 
-<div class="grid-row column-two-thirds">
+<div class="govuk-grid-row govuk-grid-column-two-thirds">
     
     @if (Model.CompetentAuthority == UKCompetentAuthority.Wales)
     {

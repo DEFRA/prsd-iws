@@ -18,8 +18,8 @@
     @Html.HiddenFor(m => m.ChemicalCompositionType)
     <p>@ConstituentsResources.HeaderDescription</p>
 
-    <div class="grid-row govuk-form-group">
-        <div class="column-half">
+    <div class="govuk-grid-row govuk-form-group">
+        <div class="govuk-grid-column-one-half">
 
             @for (var i = 0; i < Model.WasteComposition.Count; i++)
             {
@@ -27,22 +27,22 @@
 
                 <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.WasteComposition[i])">
                     @Html.Gds().ValidationMessageFor(m => m.WasteComposition[i])
-                    <div class="grid-row">
-                        <div class="column-two-thirds">
+                    <div class="govuk-grid-row">
+                        <div class="govuk-grid-column-two-thirds">
                             @EnumHelper.GetDescription(Model.WasteComposition[i].ChemicalCompositionCategory)
                         </div>
                     </div>
-                    <div class="grid-row">
+                    <div class="govuk-grid-row">
                         @{
                             var sectionTitle = @EnumHelper.GetDescription(@Model.WasteComposition[i].ChemicalCompositionCategory);
                         }
-                        <div class="column-half">
-                            <label class="visuallyhidden">@(sectionTitle + ConstituentsResources.MinConcentration)</label>
+                        <div class="govuk-grid-column-one-half">
+                            <label class="govuk-visually-hidden">@(sectionTitle + ConstituentsResources.MinConcentration)</label>
                             @Html.Gds().TextBoxFor(m => m.WasteComposition[i].MinConcentration, new { placeholder = ConstituentsResources.Min, title = sectionTitle + ConstituentsResources.MinConcentration, id = idText })
                             @Html.Gds().TextBoxFor(m => m.WasteComposition[i].ChemicalCompositionCategory, new { type = "hidden" })
                         </div>
-                        <div class="column-half">
-                            <label class="visuallyhidden">@(sectionTitle + ConstituentsResources.MaxConcentration)</label>
+                        <div class="govuk-grid-column-one-half">
+                            <label class="govuk-visually-hidden">@(sectionTitle + ConstituentsResources.MaxConcentration)</label>
                             @Html.Gds().TextBoxFor(m => m.WasteComposition[i].MaxConcentration, new { placeholder = ConstituentsResources.Max, title = sectionTitle + ConstituentsResources.MaxConcentration })
                             @Html.Gds().TextBoxFor(m => m.WasteComposition[i].Constituent, new { type = "hidden", @Value = EnumHelper.GetDescription(@Model.WasteComposition[i].ChemicalCompositionCategory) })
                         </div>

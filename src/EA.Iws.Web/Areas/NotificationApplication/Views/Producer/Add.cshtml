@@ -18,25 +18,25 @@
     </header>
 
     <fieldset>
-        <legend class="visuallyhidden">@AddEditProducerResources.ProducerDetails</legend>
+        <legend class="govuk-visually-hidden">@AddEditProducerResources.ProducerDetails</legend>
         @Html.Partial("_BusinessType", Model)
     </fieldset>
 
-    <h2 class="heading-medium">@AddEditProducerResources.Address</h2>
+    <h2 class="govuk-heading-m">@AddEditProducerResources.Address</h2>
     <hr />
     @Html.Gds().HintParagraph(@AddEditProducerResources.AddressDescription)
 
     <fieldset>
-        <legend class="visuallyhidden">@AddEditProducerResources.Address</legend>
+        <legend class="govuk-visually-hidden">@AddEditProducerResources.Address</legend>
         @Html.EditorFor(m => m.Address)
     </fieldset>
 
-    <h2 class="heading-medium">@AddEditProducerResources.Contact</h2>
+    <h2 class="govuk-heading-m">@AddEditProducerResources.Contact</h2>
     <hr />
-    <span class="form-hint">@AddEditProducerResources.ContactDescription</span>
+    <span class="govuk-hint">@AddEditProducerResources.ContactDescription</span>
 
     <fieldset>
-        <legend class="visuallyhidden">@AddEditProducerResources.Contact</legend>
+        <legend class="govuk-visually-hidden">@AddEditProducerResources.Contact</legend>
         @Html.EditorFor(m => m.Contact)
     </fieldset>
 

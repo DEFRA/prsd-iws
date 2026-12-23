@@ -3,7 +3,7 @@
 
 <p>@Resource.Paragraph1</p>
 
-<h2 class="heading-small">@Resource.Subtitle</h2>
+<h2 class="govuk-heading-s">@Resource.Subtitle</h2>
 
 <ol class="list list-number">
     <li>
@@ -30,7 +30,7 @@
     @Html.HiddenFor(m => m.ProcessOfGenerationStatus.IsRequired)
     @Html.HiddenFor(m => m.ProcessOfGenerationStatus.FileId)
 
-    <table class="form-group">
+    <table class="govuk-form-group">
         <thead>
             <tr>
                 <th>@Resource.AnnexNameColumnTitle</th>
@@ -101,7 +101,7 @@
         </tbody>
     </table>
 
-    <div class="form-group">
+    <div class="govuk-form-group">
         <button id="uploadButton" class="govuk-button" type="submit" onclick="disableButton()">@Constants.ContinueButtonText</button>
 
         <label class="" id="uploadStatusLabel"></label>

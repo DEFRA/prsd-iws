@@ -53,9 +53,9 @@
                         @Html.Gds().HintParagraph(hintText)
                     </div>
                 </div>
-                <div class="grid-row">
-                    <div> <!-- class="column-half"-->
-                        <div class="grid-row">
+                <div class="govuk-grid-row">
+                    <div> <!-- class="govuk-grid-column-one-half"-->
+                        <div class="govuk-grid-row">
                             @{
                                 //var placeholderText = (Model.WasteComposition[i].WasteInformationType == WasteInformationType.NetCalorificValue
                                 //                       || Model.WasteComposition[i].WasteInformationType == WasteInformationType.HeavyMetals) ? "" : " %";
@@ -66,8 +66,8 @@
                                                             " %";
                                 var sectionTitle = @EnumHelper.GetDescription(@Model.WasteComposition[i].WasteInformationType);
                             }
-                            <div class="column-half">
-                                <label class="visuallyhidden">@(sectionTitle + ParametersResources.MinConcentration)</label>
+                            <div class="govuk-grid-column-one-half">
+                                <label class="govuk-visually-hidden">@(sectionTitle + ParametersResources.MinConcentration)</label>
                                 <div class="govuk-input__wrapper">
                                     <div class="govuk-input__prefix" aria-hidden="true">Min</div>
                                     @Html.Gds().TextBoxFor(m => m.WasteComposition[i].MinConcentration,
@@ -81,8 +81,8 @@
                                 </div>
                                 @Html.Gds().TextBoxFor(m => m.WasteComposition[i].WasteInformationType, new { type = "hidden" })
                             </div>
-                            <div class="column-half">
-                                <label class="visuallyhidden">@(sectionTitle + ParametersResources.MaxConcentration)</label>
+                            <div class="govuk-grid-column-one-half">
+                                <label class="govuk-visually-hidden">@(sectionTitle + ParametersResources.MaxConcentration)</label>
                                 <div class="govuk-input__wrapper">
                                     <div class="govuk-input__prefix" aria-hidden="true">Max</div>
                                     @Html.Gds().TextBoxFor(m => m.WasteComposition[i].MaxConcentration,
@@ -105,8 +105,8 @@
 
     if (Model.ChemicalCompositionType != ChemicalComposition.Wood)
     {
-        <div class="grid-row">
-            <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.Energy) column-two-thirds">
+        <div class="govuk-grid-row">
+            <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.Energy) govuk-grid-column-two-thirds">
                 @Html.Gds().ValidationMessageFor(m => m.Energy)
                 @ParametersResources.EnergyEfficiency
                 <details class="govuk-details" data-module="govuk-details">

@@ -20,8 +20,8 @@
 @Html.Partial("_Title", null)
 @if (Model.HasHistoryItems)
 {
-    <div class="grid-row">
-        <div class="column-two-thirds">
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
             @using (Html.BeginForm("Index", "UpdateHistory", new { }, FormMethod.Post, new { id = "historyForm" }))
             {
                 @Html.AntiForgeryToken()
@@ -39,7 +39,7 @@
                     <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.StartDay) @Html.Gds().FormGroupClass(m => m.StartMonth) @Html.Gds().FormGroupClass(m => m.StartYear)">
                         <fieldset>
                             <legend>
-                                <span class="form-label">From</span>
+                                <span class="govuk-label">From</span>
                             </legend>
                             <div class="form-date">
                                 @Html.Gds().ValidationMessageFor(m => m.StartDay)
@@ -64,7 +64,7 @@
                     <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.EndDay) @Html.Gds().FormGroupClass(m => m.EndMonth) @Html.Gds().FormGroupClass(m => m.EndYear)">
                         <fieldset>
                             <legend>
-                                <span class="form-label">To</span>
+                                <span class="govuk-label">To</span>
                             </legend>
                             <div class="form-date">
                                 @Html.Gds().ValidationMessageFor(m => m.EndDay)
@@ -95,7 +95,7 @@
     if (Model.UpdateHistoryItems.Count > 0)
     {
         <table class="odd-table govuk-table" title="@Resource.TitleNotificationUpdateHistorySearchResults">
-            <caption class="visuallyhidden">@Resource.TableCaption</caption>
+            <caption class="govuk-visually-hidden">@Resource.TableCaption</caption>
             <thead class="govuk-table__head">
                 <tr class="govuk-table__row">
                     <th scope="col" class="govuk-table__header">

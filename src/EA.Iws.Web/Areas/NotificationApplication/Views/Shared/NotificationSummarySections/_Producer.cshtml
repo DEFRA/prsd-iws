@@ -4,8 +4,8 @@
 {
     for (int i = 0; i < Model.Producers.Count; i++)
     {
-        <div class="grid-row">
-            <div class="column-half">
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-one-half">
                 <dl>
                     <dt>Organisation name:</dt>
                     <dd>@Html.DisplayFor(m => m.Producers[i].Business.Name)</dd>
@@ -14,7 +14,7 @@
                     <dd>@Html.DisplayFor(m => m.Producers[i].Address)</dd>
                 </dl>
             </div>
-            <div class="column-half">
+            <div class="govuk-grid-column-one-half">
                 <dl>
                     <dt>Contact:</dt>
                     <dd>@Html.DisplayFor(m => m.Producers[i].Contact)</dd>

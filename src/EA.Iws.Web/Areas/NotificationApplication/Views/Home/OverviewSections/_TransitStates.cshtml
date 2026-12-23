@@ -6,29 +6,29 @@
         for (int i = 0; i < Model.TransitStates.Count; i++)
         {
             <div class="overview-block-element">
-                <div class="grid-row">
-                    <div class="column-half">
+                <div class="govuk-grid-row">
+                    <div class="govuk-grid-column-one-half">
                         Entry point:
                     </div>
-                    <div class="column-half">
+                    <div class="govuk-grid-column-one-half">
                         @Html.DisplayFor(m => m.TransitStates[i].EntryPoint.Name),
                         @Html.DisplayFor(m => m.TransitStates[i].Country.Name)
                     </div>
                 </div>
-                <div class="grid-row">
-                    <div class="column-half">
+                <div class="govuk-grid-row">
+                    <div class="govuk-grid-column-one-half">
                         Exit point:
                     </div>
-                    <div class="column-half">
+                    <div class="govuk-grid-column-one-half">
                         @Html.DisplayFor(m => m.TransitStates[i].ExitPoint.Name),
                         @Html.DisplayFor(m => m.TransitStates[i].Country.Name)
                     </div>
                 </div>
-                <div class="grid-row">
-                    <div class="column-half">
+                <div class="govuk-grid-row">
+                    <div class="govuk-grid-column-one-half">
                         Competent authority:
                     </div>
-                    <div class="column-half">
+                    <div class="govuk-grid-column-one-half">
                         @Html.DisplayFor(m => m.TransitStates[i].CompetentAuthority.Code)
                         - 
                         @Html.DisplayFor(m => m.TransitStates[i].CompetentAuthority.Name)

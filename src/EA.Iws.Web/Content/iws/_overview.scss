@@ -49,6 +49,11 @@
         margin-bottom: 0px;
     }
 
+    // GOV.UK headings have no top margin, so space each section table from the one above.
+    .govuk-heading-m {
+        margin-top: govuk-spacing(7);
+    }
+
     td:last-child,
     th:last-child {
         padding-right: 10px;

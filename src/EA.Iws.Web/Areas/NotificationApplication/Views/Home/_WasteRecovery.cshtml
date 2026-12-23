@@ -12,14 +12,14 @@
     <thead>
         <tr>
             <th colspan="@headerColspan">
-                <h2 class="heading-medium">Waste recovery</h2>
+                <h2 class="govuk-heading-m">Waste recovery</h2>
             </th>
             @if (ViewBag.CanEditNotification)
             {
                 <th class="govuk-link change-link" >
                     <a href="@Url.Action("Index", "WasteRecovery", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Waste recovery</span>
+                        <span class="govuk-visually-hidden">Waste recovery</span>
                     </a>
                 </th>
             }

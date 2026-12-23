@@ -61,6 +61,69 @@
     }
 }
 
+// Side navigation for the export notification journey. govuk-frontend has no side
+// navigation component, so this follows the pattern used by the GOV.UK Design System
+// site and the MOJ side navigation, built from govuk-frontend settings and mixins.
+.iws-side-navigation {
+    @include govuk-font(16);
+    margin-bottom: govuk-spacing(6);
+}
+
+.iws-side-navigation__number {
+    @include govuk-font(24, $weight: bold);
+    margin: 0 0 govuk-spacing(3);
+    color: $govuk-text-colour;
+}
+
+.iws-side-navigation__title {
+    @include govuk-font(19, $weight: bold);
+    margin: govuk-spacing(4) 0 0;
+    padding: govuk-spacing(2) 0 govuk-spacing(1);
+    color: $govuk-text-colour;
+}
+
+.iws-side-navigation__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.iws-side-navigation__item {
+    margin: 0;
+
+    a {
+        display: block;
+        padding: govuk-spacing(1) govuk-spacing(2);
+        border-left: 4px solid transparent;
+        text-decoration: none;
+
+        &:link,
+        &:visited {
+            color: $govuk-link-colour;
+        }
+
+        &:hover {
+            color: $govuk-link-hover-colour;
+            text-decoration: underline;
+        }
+
+        &:focus {
+            @include govuk-focused-text;
+        }
+
+        &.active {
+            border-left-color: $govuk-link-colour;
+            background-color: govuk-colour("light-grey");
+            font-weight: $govuk-font-weight-bold;
+        }
+
+        .fa-check {
+            margin-left: govuk-spacing(2);
+            color: govuk-colour("green");
+        }
+    }
+}
+
 .internal-side-nav {
     border-bottom: 10px solid #005ea5 !important;
     margin-bottom: 15px;

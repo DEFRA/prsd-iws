@@ -53,8 +53,8 @@
 
 <div class="shipping-home">
 
-    <div class="grid-row">
-        <div class="column-two-thirds">
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-two-thirds">
             <h1 class="govuk-heading-l">@Resource.Title</h1>
 
             @if (Model.NotificationStatus == NotificationStatus.NotSubmitted)
@@ -65,7 +65,7 @@
             }
         </div>
 
-        <div class="column-third">
+        <div class="govuk-grid-column-one-third">
             <div id="submit-side-bar" style="background-color:#f8f8f8">
                 <p id="dvAccessLevelHeader"></p>
                 <div id="dvAccessLevelTitle">
@@ -90,9 +90,9 @@
         <hr />
     }
 
-    <div class="grid-row">
-        <div class="column-half">
-            <h2 class="heading-medium">@Resource.CurrentNotificationTitle @Model.NotificationNumber</h2>
+    <div class="govuk-grid-row">
+        <div class="govuk-grid-column-one-half">
+            <h2 class="govuk-heading-m">@Resource.CurrentNotificationTitle @Model.NotificationNumber</h2>
             <div class="nav-bloc">
                 <nav>
                     @Html.ActionLink(Resource.ViewNotification, "Index", "Home", new { id = Model.NotificationId, area = "NotificationApplication" }, null)
@@ -132,8 +132,8 @@
             </div>
         </div>
 
-        <div class="column-half">
-            <h2 class="heading-medium">@Resource.NewNotificationTitle</h2>
+        <div class="govuk-grid-column-one-half">
+            <h2 class="govuk-heading-m">@Resource.NewNotificationTitle</h2>
             <div class="nav-bloc">
                 <nav>
                     @Html.ActionLink(Resource.StartNewNotification, "CompetentAuthority", "NewNotification", new { area = string.Empty },
@@ -148,7 +148,7 @@
                        data-track="element"
                        data-category="Export notification"
                        data-action="Supporting information">@Resource.SupportingInfoLink</a>
-                    <span class="visuallyhidden">@Resource.SupportingInfoMessage</span>
+                    <span class="govuk-visually-hidden">@Resource.SupportingInfoMessage</span>
                 </nav>
             </div>
         </div>
@@ -156,12 +156,12 @@
 
     <hr />
 
-    <div class="grid-row">
+    <div class="govuk-grid-row">
 
         @if (Model.ShowShipmentOptions)
         {
-            <div class="column-half">
-                <h2 class="heading-medium">@Resource.ShipmentOptionsTitle</h2>
+            <div class="govuk-grid-column-one-half">
+                <h2 class="govuk-heading-m">@Resource.ShipmentOptionsTitle</h2>
                 <div class="nav-bloc">
                     <nav>
                         @if (Model.ShowFileClosedMessage)
@@ -195,10 +195,10 @@
                 </div>
             </div>
 
-            <div class="column-half">
-                <h2 class="heading-medium">@Resource.ShipmentSummaryTitle</h2>
+            <div class="govuk-grid-column-one-half">
+                <h2 class="govuk-heading-m">@Resource.ShipmentSummaryTitle</h2>
                 <table class="odd-table">
-                    <caption class="visuallyhidden">@Resource.SummaryCaption</caption>
+                    <caption class="govuk-visually-hidden">@Resource.SummaryCaption</caption>
                     <tbody>
                         <tr>
                             <td>@Resource.TotalNumber</td>
@@ -230,7 +230,7 @@
         }
         else
         {
-            <div class="column-two-thirds bold-small">
+            <div class="govuk-grid-column-two-thirds bold-small">
                 @Resource.NoShipmentOptionsText
             </div>
         }
@@ -239,20 +239,20 @@
     @if (Model.ShowShipmentKeyDates)
     {
         <section class="ship-data">
-            <h2 class="heading-medium">
+            <h2 class="govuk-heading-m">
                 @Resource.TableTitle
             </h2>
 
-            <div class="grid-row">
+            <div class="govuk-grid-row">
                 @using (Html.BeginForm())
                 {
                     @Html.AntiForgeryToken()
 
-                    <div class="column-third">
+                    <div class="govuk-grid-column-one-third">
                         @Resource.Dropdown
                     </div>
 
-                    <div class="column-half">
+                    <div class="govuk-grid-column-one-half">
                         <div class="govuk-form-group">
                             @Html.Gds().DropDownListFor(m => m.SelectedMovementStatus, Model.MovementStatuses, new { @class = "govuk-select" })
                             <button id="updateStatus" class="govuk-button" type="submit">Update</button>
@@ -263,7 +263,7 @@
 
             <div class="govuk-form-group">
                 <table class="odd-table">
-                    <caption class="visuallyhidden">Shipment summary</caption>
+                    <caption class="govuk-visually-hidden">Shipment summary</caption>
                     <thead>
                         <tr>
                             <th>No.</th>

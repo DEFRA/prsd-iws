@@ -6,7 +6,7 @@
 
 <header class="hgroup">
     <h1 class="govuk-heading-l">@WasteComponentResources.Header</h1>
-    <span class="form-hint">@WasteComponentResources.HeaderDescription</span>
+    <span class="govuk-hint">@WasteComponentResources.HeaderDescription</span>
 </header>
 
 @using (Html.BeginForm())
@@ -17,7 +17,7 @@
     <div class="govuk-form-group @Html.Gds().FormGroupClass(m => m.WasteComponentTypes)">
         @Html.Gds().ValidationMessageFor(m => m.WasteComponentTypes)
         <fieldset class="govuk-fieldset">
-            <legend class="visuallyhidden">@WasteComponentResources.HeaderDescription</legend>
+            <legend class="govuk-visually-hidden">@WasteComponentResources.HeaderDescription</legend>
             <div class="govuk-checkboxes" data-module="govuk-checkboxes">
                 @for (int i = 0; i < Model.WasteComponentTypes.PossibleValues.Count; i++)
                 {

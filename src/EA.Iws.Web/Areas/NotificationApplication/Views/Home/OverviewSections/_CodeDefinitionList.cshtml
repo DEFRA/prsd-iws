@@ -3,15 +3,15 @@
 @foreach (var c in Model)
 {
     <div class="overview-block-element">
-        <div class="grid-row">
-            <div class="column-third">Code:</div>
-            <div class="column-two-thirds">@c.Code</div>
+        <div class="govuk-grid-row">
+            <div class="govuk-grid-column-one-third">Code:</div>
+            <div class="govuk-grid-column-two-thirds">@c.Code</div>
         </div>
         @if (!string.IsNullOrWhiteSpace(c.Description))
         {
-            <div class="grid-row">
-                <div class="column-third">Description:</div>
-                <div class="column-two-thirds">@c.Description</div>
+            <div class="govuk-grid-row">
+                <div class="govuk-grid-column-one-third">Description:</div>
+                <div class="govuk-grid-column-two-thirds">@c.Description</div>
             </div>
         }
     </div>

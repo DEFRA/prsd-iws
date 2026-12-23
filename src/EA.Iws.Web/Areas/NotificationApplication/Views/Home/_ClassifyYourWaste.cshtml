@@ -15,7 +15,7 @@
     <thead>
         <tr>
             <th colspan="@headerColspan">
-                <h2 class="heading-medium">Waste classification</h2>
+                <h2 class="govuk-heading-m">Waste classification</h2>
             </th>
         </tr>
     </thead>
@@ -33,7 +33,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Index", "ChemicalComposition", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Chemical composition</span>
+                        <span class="govuk-visually-hidden">Chemical composition</span>
                     </a>
                 </td>
             }
@@ -51,7 +51,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Index", "WasteGenerationProcess", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Process of generation</span>
+                        <span class="govuk-visually-hidden">Process of generation</span>
                     </a>
                 </td>
             }
@@ -69,7 +69,7 @@
                 <td class="change govuk-link">
                     <a href="@Url.Action("Index", "PhysicalCharacteristics", new { id, backToOverview = true })">
                         Change
-                        <span class="screen-reader-text">Physical characteristics</span>
+                        <span class="govuk-visually-hidden">Physical characteristics</span>
                     </a>
                 </td>
             }
