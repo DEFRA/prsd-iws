@@ -9,6 +9,7 @@
     using Domain.ImportNotification;
     using Domain.ImportNotificationAssessment;
     using Domain.ImportNotificationAssessment.Decision;
+    using EA.Iws.Core.ImportNotificationMovements;
     using Prsd.Core;
     using Prsd.Core.Domain;
     using Prsd.Core.Mediator;
@@ -103,7 +104,7 @@
             // status changes to Consented, Objected or Withdrawn - whichever comes first
             // This may not be the date represented - e.g. If a Withdrawn notification is shown the earliest 
             // date may be Consented as this was the status which brought the notification out of "In Assessment"
-            DateTime? outOfAssessment = new[] { summary.ConsentedDate, summary.ObjectedDate, summary.WithdrawnDate, SystemTime.UtcNow }.Min();
+            DateTime? outOfAssessment = GetOutOfAssessmentDate(summary.ConsentedDate, summary.ObjectedDate, summary.WithdrawnDate);
 
             // Calculate working days in assessment from date picked up by officer to today
             int? workingDaysInAssessment = null;
@@ -135,6 +136,13 @@
                 FinancialGuaranteeStatusDescription = summary.FinancialGuaranteeStatusDescription,
                 LastCommentUser = summary.LastCommentUser
             };
+        }
+
+        internal DateTime? GetOutOfAssessmentDate(DateTime? consentedDate, DateTime? objectedDate, DateTime? withdrawnDate)
+        {
+            DateTime? outOfAssessment = new[] { consentedDate, objectedDate, withdrawnDate, SystemTime.UtcNow }.Min();
+
+            return outOfAssessment;
         }
     }
 }
