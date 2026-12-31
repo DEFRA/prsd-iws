@@ -10,6 +10,7 @@
     using Domain.ImportNotification;
     using Domain.ImportNotificationAssessment;
     using Domain.ImportNotificationAssessment.Decision;
+    using EA.Prsd.Core.Mediator;
     using FakeItEasy;
     using Prsd.Core;
     using Prsd.Core.Domain;
@@ -415,6 +416,66 @@
             Assert.Equal(lastCommentDate, result.Results.First().LastCommentDate);
         }
 
+        [Fact]
+        public async Task GetOutOfAssessmentDate_ReturnsConsentedDate()
+        {
+            // Arrange
+            DateTime? consentedDate = new DateTime(2025, 01, 01);
+            DateTime? objectedDate = new DateTime(2025, 02, 01);
+            DateTime? withdrawnDate = new DateTime(2025, 03, 01);
+
+            // Act
+            var result = handler.GetOutOfAssessmentDate(consentedDate, objectedDate, withdrawnDate);
+
+            // Assert
+            Assert.Equal(consentedDate, result);
+        }
+
+        [Fact]
+        public async Task GetOutOfAssessmentDate_ReturnsObjectedDate()
+        {
+            // Arrange
+            DateTime? consentedDate = new DateTime(2025, 02, 01);
+            DateTime? objectedDate = new DateTime(2025, 01, 01);
+            DateTime? withdrawnDate = new DateTime(2025, 03, 01);
+
+            // Act
+            var result = handler.GetOutOfAssessmentDate(consentedDate, objectedDate, withdrawnDate);
+
+            // Assert
+            Assert.Equal(objectedDate, result);
+        }
+
+        [Fact]
+        public async Task GetOutOfAssessmentDate_ReturnsWithdrawnDate()
+        {
+            // Arrange
+            DateTime? consentedDate = new DateTime(2025, 02, 01);
+            DateTime? objectedDate = new DateTime(2025, 03, 01);
+            DateTime? withdrawnDate = new DateTime(2025, 01, 01);
+
+            // Act
+            var result = handler.GetOutOfAssessmentDate(consentedDate, objectedDate, withdrawnDate);
+
+            // Assert
+            Assert.Equal(withdrawnDate, result);
+        }
+
+        [Fact]
+        public async Task GetOutOfAssessmentDate_ReturnsCurrentDate()
+        {
+            // Arrange
+            DateTime? consentedDate = new DateTime(2999, 01, 01);
+            DateTime? objectedDate = new DateTime(2999, 02, 01);
+            DateTime? withdrawnDate = new DateTime(2999, 03, 01);
+
+            // Act
+            var result = handler.GetOutOfAssessmentDate(consentedDate, objectedDate, withdrawnDate);
+
+            // Assert
+            Assert.NotEqual(consentedDate, result);
+            Assert.NotEqual(objectedDate, result);
+            Assert.NotEqual(withdrawnDate, result);
         public void Dispose()
         {
             SystemTime.Unfreeze();
@@ -437,6 +498,8 @@
                 acknowledgedDate ?? new DateTime(2024, 1, 25),
                 consentedDate,
                 decisionRequiredDate,
+                null,
+                null,
                 ImportNotificationStatus.InAssessment,
                 lastCommentDate ?? new DateTimeOffset(2024, 1, 12, 0, 0, 0, TimeSpan.Zero),
                 1,

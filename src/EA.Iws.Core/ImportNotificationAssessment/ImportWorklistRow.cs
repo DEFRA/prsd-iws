@@ -12,6 +12,8 @@
         public DateTime? AcknowledgedDate { get; set; }
         public DateTime? ConsentedDate { get; set; }
         public DateTime? DecisionRequiredByDate { get; set; }
+        public DateTime? ObjectedDate { get; set; }
+        public DateTime? WithdrawnDate { get; set; }
         public ImportNotificationStatus Status { get; set; }
         public DateTimeOffset? LastCommentDate { get; set; }
         public int TotalCount { get; set; }

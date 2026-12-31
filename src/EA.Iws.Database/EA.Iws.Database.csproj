@@ -63,6 +63,10 @@
     <Content Include="scripts\Everytime\03-StoredProcedures\0024-uspGetNotifications.sql" />
     <Content Include="scripts\Everytime\03-StoredProcedures\0025-uspGetExportWorklist.sql" />
     <Content Include="scripts\Everytime\03-StoredProcedures\0026-uspGetImportWorklist.sql" />
+    <Content Include="scripts\Everytime\03-StoredProcedures\0027-uspSetObjectionNotificationDate.sql" />
+    <Content Include="scripts\Everytime\03-StoredProcedures\0028-uspSetWithdrawnNotificationDate.sql" />
+    <Content Include="scripts\Everytime\03-StoredProcedures\0029-uspSetObjectionNotificationDateReason.sql" />
+    <Content Include="scripts\Everytime\03-StoredProcedures\0030-uspSetWithdrawnNotificationDateReason.sql" />
     <Content Include="scripts\TestData\20260311-1739-create-ea-import-notifications-test-data-for-26-27.sql" />
     <Content Include="scripts\TestData\20260311-1646-create-ea-export-notifications-test-data-for-26-27.sql" />
     <Content Include="scripts\Update\0007-Support\Sprint2026\20261001-1500-Create-GovUKPaySession-Table.sql" />
@@ -215,6 +219,8 @@
     <Content Include="scripts\Update\0007-Support\Sprint2026\20260915-1000-Alter-Lookup-BankHoliday.sql" />
     <Content Include="scripts\Update\0007-Support\Sprint2026\20260917-Lookup-WasteCode-DataInsert.sql" />
     <Content Include="scripts\Update\0007-Support\Sprint2026\20260928-1000-Alter-lookup-FinancialGuaranteeStatus-lookup-ImportFinancialGuaranteeStatus.sql" />
+    <Content Include="scripts\Update\0007-Support\Sprint2026\20261209-1420-Alter-ImportNotifications-NotificationDates.sql" />
+    <Content Include="scripts\Update\0007-Support\Sprint2026\20261217-1515-Import-Objected-Withdrawn.sql" />
     <Content Include="scripts\Update\placeholder.txt" />
     <Content Include="unindexed-foreign-keys.sql" />
     <Content Include="scripts\Everytime\01-Functions\0004-Notification-GetPricingInfo.sql" />
