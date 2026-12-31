@@ -123,6 +123,9 @@
   <data name="BankTransfer" xml:space="preserve">
     <value>Pay by bank transfers</value>
   </data>
+  <data name="OnlinePaymentInProgress" xml:space="preserve">
+    <value>An online payment for this notification is already in progress. Try again later, or pay by bank transfer.</value>
+  </data>
   <data name="BankTransferInternational" xml:space="preserve">
     <value>If you are paying from outside the United Kingdom, please include these international banking references.</value>
   </data>

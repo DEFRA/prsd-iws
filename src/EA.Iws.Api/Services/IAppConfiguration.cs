@@ -33,5 +33,13 @@
         string GovUkPayReturnUrlFormat { get; set; }
 
         string GovUkPayDescription { get; set; }
+
+        bool ProxyEnabled { get; set; }
+
+        bool ByPassProxyOnLocal { get; set; }
+
+        string ProxyWebAddress { get; set; }
+
+        bool ProxyUseDefaultCredentials { get; set; }
     }
 }

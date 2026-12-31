@@ -1,5 +1,6 @@
 ﻿namespace EA.Iws.Api.Client.GovUkPay
 {
+    using System;
     using System.Text.Json.Serialization;
 
     public class PaymentWithAllLinks
@@ -15,6 +16,9 @@
 
         [JsonPropertyName("description")]
         public string Description { get; set; }
+
+        [JsonPropertyName("created_date")]
+        public DateTime? CreatedDate { get; set; }
 
         [JsonPropertyName("state")]
         public PaymentState State { get; set; }

@@ -2,6 +2,7 @@
 {
     using System;
     using System.Collections.Generic;
+    using System.Data.Entity.Infrastructure;
     using System.Threading.Tasks;
     using Domain.NotificationAssessment;
     using Domain.Security;
@@ -46,7 +47,7 @@
 
             transaction = new Transaction(notificationAssessmentRepository, transactionRepository, transactionCalculator);
 
-            handler = new ProcessGovUkPaymentReturnHandler(paySessionRepository, authorization, transaction, context, payClient);
+            handler = new ProcessGovUkPaymentReturnHandler(paySessionRepository, authorization, new GovUkPaySessionSettlement(transaction), context, payClient);
         }
 
         private GovUkPaySession GetSession(bool inFinalState = false, string status = "created")
@@ -77,6 +78,7 @@
             A.CallTo(() => paySessionRepository.GetBySecureToken(secureToken)).Returns(session);
             A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
             {
+                Amount = 12550,
                 State = new PaymentState { Finished = true, Status = "success" }
             });
 
@@ -104,6 +106,7 @@
             A.CallTo(() => paySessionRepository.GetBySecureToken(secureToken)).Returns(session);
             A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
             {
+                Amount = 12550,
                 State = new PaymentState { Finished = true, Status = "success" }
             });
 
@@ -111,6 +114,42 @@
 
             Assert.True(result.Success);
             A.CallTo(() => transactionRepository.Add(A<NotificationTransaction>.Ignored)).MustHaveHappenedOnceExactly();
+        }
+
+        [Fact]
+        public async Task HandleAsync_PaymentSuccessful_CreditsAmountTakenByGovUkPay()
+        {
+            var session = GetSession();
+            A.CallTo(() => paySessionRepository.GetBySecureToken(secureToken)).Returns(session);
+            A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
+            {
+                Amount = 10000,
+                State = new PaymentState { Finished = true, Status = "success" }
+            });
+
+            var result = await handler.HandleAsync(new ProcessGovUkPaymentReturn(secureToken));
+
+            Assert.Equal(100m, result.Amount);
+            A.CallTo(() => transactionRepository.Add(A<NotificationTransaction>.That.Matches(
+                t => t.Credit == 100m && t.PaymentMethod == Core.Shared.PaymentMethod.GovPay))).MustHaveHappenedOnceExactly();
+        }
+
+        [Fact]
+        public async Task HandleAsync_PaymentNotFinished_DoesNotSaveTransaction()
+        {
+            var session = GetSession();
+            A.CallTo(() => paySessionRepository.GetBySecureToken(secureToken)).Returns(session);
+            A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
+            {
+                Amount = 12550,
+                State = new PaymentState { Finished = false, Status = "success" }
+            });
+
+            var result = await handler.HandleAsync(new ProcessGovUkPaymentReturn(secureToken));
+
+            Assert.False(result.Success);
+            Assert.False(session.InFinalState);
+            A.CallTo(() => transactionRepository.Add(A<NotificationTransaction>.Ignored)).MustNotHaveHappened();
         }
 
         [Fact]
@@ -136,6 +175,7 @@
             A.CallTo(() => paySessionRepository.GetBySecureToken(secureToken)).Returns(session);
             A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
             {
+                Amount = 12550,
                 State = new PaymentState { Finished = true, Status = "success" }
             });
 
@@ -152,6 +192,7 @@
             A.CallTo(() => paySessionRepository.GetBySecureToken(secureToken)).Returns(session);
             A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
             {
+                Amount = 12550,
                 State = new PaymentState { Finished = true, Status = "success" }
             });
 
@@ -167,12 +208,65 @@
             A.CallTo(() => paySessionRepository.GetBySecureToken(secureToken)).Returns(session);
             A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
             {
+                Amount = 12550,
                 State = new PaymentState { Finished = true, Status = "success" }
             });
 
             var result = await handler.HandleAsync(new ProcessGovUkPaymentReturn(secureToken));
 
             Assert.Equal("GB1234567", result.PaymentReference);
+        }
+
+        [Fact]
+        public async Task HandleAsync_ConcurrentReturnAlreadySettledPayment_ReturnsStoredResult()
+        {
+            var session = GetSession();
+            A.CallTo(() => paySessionRepository.GetBySecureToken(secureToken)).Returns(session);
+            A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
+            {
+                Amount = 12550,
+                State = new PaymentState { Finished = true, Status = "success" }
+            });
+            A.CallTo(() => paySessionRepository.Reload(session))
+                .Invokes(() => session.UpdateStatus("success", true, DateTime.UtcNow))
+                .Returns(Task.FromResult(0));
+
+            var conflictingHandler = new ProcessGovUkPaymentReturnHandler(paySessionRepository, authorization,
+                new GovUkPaySessionSettlement(transaction), new ConflictingIwsContext(), payClient);
+
+            var result = await conflictingHandler.HandleAsync(new ProcessGovUkPaymentReturn(secureToken));
+
+            Assert.True(result.Success);
+            Assert.Equal(125.50m, result.Amount);
+        }
+
+        [Fact]
+        public async Task HandleAsync_ConcurrencyConflictButPaymentNotSettled_Throws()
+        {
+            var session = GetSession();
+            A.CallTo(() => paySessionRepository.GetBySecureToken(secureToken)).Returns(session);
+            A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
+            {
+                Amount = 12550,
+                State = new PaymentState { Finished = true, Status = "success" }
+            });
+            A.CallTo(() => paySessionRepository.Reload(session))
+                .Invokes(() => session.UpdateStatus("created", false, DateTime.UtcNow))
+                .Returns(Task.FromResult(0));
+
+            var conflictingHandler = new ProcessGovUkPaymentReturnHandler(paySessionRepository, authorization,
+                new GovUkPaySessionSettlement(transaction), new ConflictingIwsContext(), payClient);
+
+            await Assert.ThrowsAsync<DbUpdateConcurrencyException>(() =>
+                conflictingHandler.HandleAsync(new ProcessGovUkPaymentReturn(secureToken)));
+        }
+
+        private class ConflictingIwsContext : TestIwsContext
+        {
+            public override Task<int> SaveChangesAsync()
+            {
+                throw new DbUpdateConcurrencyException();
+            }
         }
     }
 }

@@ -3,14 +3,19 @@
     using Core.NotificationAssessment;
     using Core.Shared;
     using Domain.NotificationAssessment;
+    using Domain.Security;
+    using EA.Iws.Api.Client.GovUkPay;
     using EA.Iws.Domain.NotificationApplication;
     using FakeItEasy;
     using Prsd.Core.Mapper;
     using RequestHandlers.NotificationAssessment;
+    using RequestHandlers.NotificationAssessment.Payment;
     using Requests.NotificationAssessment;
     using System;
     using System.Collections.Generic;
     using System.Linq;
+    using System.Net.Http;
+    using System.Security;
     using System.Threading.Tasks;
     using Xunit;
 
@@ -22,6 +27,9 @@
         private readonly INotificationChargeCalculator chargeCalculator;
         private readonly INotificationTransactionCalculator transactionCalculator;
         private readonly IGovUkPaySessionRepository govUkPaySessionRepository;
+        private readonly IPayClient payClient;
+        private readonly INotificationApplicationAuthorization authorization;
+        private readonly TestIwsContext context;
 
         private readonly Guid notificationId = Guid.NewGuid();
 
@@ -32,6 +40,9 @@
             chargeCalculator = A.Fake<INotificationChargeCalculator>();
             transactionCalculator = A.Fake<INotificationTransactionCalculator>();
             govUkPaySessionRepository = A.Fake<IGovUkPaySessionRepository>();
+            payClient = A.Fake<IPayClient>();
+            authorization = A.Fake<INotificationApplicationAuthorization>();
+            context = new TestIwsContext();
 
             A.CallTo(() => repository.GetTransactions(notificationId)).Returns(new List<NotificationTransaction>());
             A.CallTo(() => accountManagementMap.Map(A<IList<NotificationTransaction>>.Ignored)).Returns(new AccountManagementData
@@ -40,8 +51,22 @@
             });
             A.CallTo(() => govUkPaySessionRepository.GetFailedByNotificationId(notificationId)).Returns((IList<GovUkPaySession>)null);
 
+            A.CallTo(() => govUkPaySessionRepository.GetInProgressByNotificationId(notificationId))
+                .Returns(new List<GovUkPaySession>());
+            A.CallTo(() => transactionCalculator.RefundLimit(notificationId)).Returns(decimal.MaxValue);
+
+            var notificationAssessmentRepository = A.Fake<INotificationAssessmentRepository>();
+            A.CallTo(() => notificationAssessmentRepository.GetByNotificationId(notificationId))
+                .Returns(new NotificationAssessment(notificationId));
+
+            var reconciliation = new GovUkPayReconciliation(govUkPaySessionRepository,
+                new GovUkPaySessionSettlement(
+                    new Transaction(notificationAssessmentRepository, repository, transactionCalculator)),
+                () => payClient,
+                context);
+
             handler = new GetAccountManagementDataHandler(repository, accountManagementMap, chargeCalculator,
-                transactionCalculator, govUkPaySessionRepository);
+                transactionCalculator, govUkPaySessionRepository, reconciliation, authorization);
         }
 
         [Fact]
@@ -109,6 +134,59 @@
 
             Assert.Equal(500m, result.TotalBillable);
             Assert.Equal(200m, result.Balance);
+        }
+
+        [Fact]
+        public async Task HandleAsync_OnlinePaymentMadeButUserNeverReturned_RecordsThePayment()
+        {
+            var session = new GovUkPaySession(notificationId, "payment-id", "GB1234567",
+                Guid.NewGuid().ToString("N"), 50m, Guid.NewGuid(), DateTime.UtcNow);
+
+            A.CallTo(() => govUkPaySessionRepository.GetInProgressByNotificationId(notificationId))
+                .Returns(new List<GovUkPaySession> { session });
+            A.CallTo(() => payClient.GetPayment("payment-id")).Returns(new PaymentWithAllLinks
+            {
+                PaymentId = "payment-id",
+                Amount = 5000,
+                State = new PaymentState { Status = "success", Finished = true }
+            });
+
+            await handler.HandleAsync(new GetAccountManagementData(notificationId));
+
+            Assert.True(session.InFinalState);
+            A.CallTo(() => repository.Add(A<NotificationTransaction>.That.Matches(t => t.Credit == 50m)))
+                .MustHaveHappenedOnceExactly();
+            Assert.Equal(1, context.SaveChangesCount);
+        }
+
+        [Fact]
+        public async Task HandleAsync_UserHasNoAccessToNotification_DoesNotContactGovUkPay()
+        {
+            A.CallTo(() => authorization.EnsureAccessAsync(notificationId)).Throws(new SecurityException());
+
+            await Assert.ThrowsAsync<SecurityException>(() =>
+                handler.HandleAsync(new GetAccountManagementData(notificationId)));
+
+            A.CallTo(() => govUkPaySessionRepository.GetInProgressByNotificationId(A<Guid>.Ignored)).MustNotHaveHappened();
+            A.CallTo(() => payClient.GetPayment(A<string>.Ignored)).MustNotHaveHappened();
+        }
+
+        [Fact]
+        public async Task HandleAsync_GovUkPayUnavailable_StillReturnsAccountData()
+        {
+            var session = new GovUkPaySession(notificationId, "payment-id", "GB1234567",
+                Guid.NewGuid().ToString("N"), 50m, Guid.NewGuid(), DateTime.UtcNow);
+
+            A.CallTo(() => govUkPaySessionRepository.GetInProgressByNotificationId(notificationId))
+                .Returns(new List<GovUkPaySession> { session });
+            A.CallTo(() => payClient.GetPayment("payment-id")).Throws(new HttpRequestException());
+            A.CallTo(() => chargeCalculator.GetValue(notificationId)).Returns(500m);
+
+            var result = await handler.HandleAsync(new GetAccountManagementData(notificationId));
+
+            Assert.Equal(500m, result.TotalBillable);
+            Assert.False(session.InFinalState);
+            A.CallTo(() => repository.Add(A<NotificationTransaction>.Ignored)).MustNotHaveHappened();
         }
     }
 }

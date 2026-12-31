@@ -10,7 +10,7 @@
     using EA.Iws.Api.Client.Serlializer;
     using Serilog;
 
-    public class PayClient : IPayClient
+    public class PayClient : IPayClient, IDisposable
     {
         private readonly IHttpClientWrapper httpClient;
         private readonly IRetryPolicyWrapper retryPolicy;
@@ -97,6 +97,24 @@
             catch (Exception ex)
             {
                 logger.Error(ex, "Failed to retrieve GOV.UK Pay payment {PaymentId}", paymentId);
+                throw;
+            }
+        }
+
+        public async Task CancelPayment(string paymentId)
+        {
+            Condition.Requires(paymentId).IsNotNullOrWhiteSpace();
+
+            try
+            {
+                var response = await retryPolicy.ExecuteAsync(() =>
+                    httpClient.PostAsync($"v1/payments/{paymentId}/cancel", null)).ConfigureAwait(false);
+
+                response.EnsureSuccessStatusCode();
+            }
+            catch (Exception ex)
+            {
+                logger.Error(ex, "Failed to cancel GOV.UK Pay payment {PaymentId}", paymentId);
                 throw;
             }
         }

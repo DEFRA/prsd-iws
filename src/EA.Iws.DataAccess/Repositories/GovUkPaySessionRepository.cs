@@ -28,12 +28,17 @@
                 .SingleOrDefaultAsync();
         }
 
-        public async Task<GovUkPaySession> GetInProgressByNotificationId(Guid notificationId)
+        public async Task Reload(GovUkPaySession session)
+        {
+            await context.Entry(session).ReloadAsync();
+        }
+
+        public async Task<IList<GovUkPaySession>> GetInProgressByNotificationId(Guid notificationId)
         {
             return await context.GovUkPaySessions
                 .Where(s => s.NotificationId == notificationId && !s.InFinalState)
                 .OrderByDescending(s => s.CreatedDate)
-                .FirstOrDefaultAsync();
+                .ToListAsync();
         }
 
         public async Task<IList<GovUkPaySession>> GetFailedByNotificationId(Guid notificationId)

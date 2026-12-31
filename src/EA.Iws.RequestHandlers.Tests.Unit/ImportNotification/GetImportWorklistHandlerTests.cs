@@ -12,14 +12,17 @@
     using Domain.ImportNotificationAssessment.Decision;
     using EA.Prsd.Core.Mediator;
     using FakeItEasy;
+    using Prsd.Core;
     using Prsd.Core.Domain;
     using RequestHandlers.ImportNotificationAssessment;
     using Requests.ImportNotificationAssessment;
     using TestHelpers.DomainFakes;
     using Xunit;
 
-    public class GetImportWorklistHandlerTests
+    public class GetImportWorklistHandlerTests : IDisposable
     {
+        private static readonly DateTime Today = new DateTime(2025, 6, 15);
+
         private readonly IImportWorklistRepository worklistRepository;
         private readonly IImportNotificationAssessmentRepository importNotificationAssessmentRepository;
         private readonly IImportNotificationRepository importNotificationRepository;
@@ -251,6 +254,50 @@
         }
 
         [Fact]
+        public async Task HandleAsync_DaysRemainingIsNotApplicable_WhenConsentedBeforeDecisionRequiredDateThatHasPassed()
+        {
+            var summary = CreateImportWorklistSummary(
+                decisionRequiredDate: Today.AddDays(-10),
+                consentedDate: Today.AddDays(-20));
+
+            var daysRemaining = await GetDaysRemaining(summary);
+
+            Assert.Equal("N/A", daysRemaining);
+        }
+
+        [Fact]
+        public async Task HandleAsync_DaysRemainingIsNotApplicable_WhenConsentedAndDecisionRequiredDateNotReached()
+        {
+            var summary = CreateImportWorklistSummary(
+                decisionRequiredDate: Today.AddDays(5),
+                consentedDate: Today.AddDays(-1));
+
+            var daysRemaining = await GetDaysRemaining(summary);
+
+            Assert.Equal("N/A", daysRemaining);
+        }
+
+        [Fact]
+        public async Task HandleAsync_DaysRemainingIsOverdue_WhenNotConsentedAndDecisionRequiredDateHasPassed()
+        {
+            var summary = CreateImportWorklistSummary(decisionRequiredDate: Today.AddDays(-1));
+
+            var daysRemaining = await GetDaysRemaining(summary);
+
+            Assert.Equal("Overdue", daysRemaining);
+        }
+
+        [Fact]
+        public async Task HandleAsync_DaysRemainingIsCountdown_WhenNotConsentedAndDecisionRequiredDateNotReached()
+        {
+            var summary = CreateImportWorklistSummary(decisionRequiredDate: Today.AddDays(5));
+
+            var daysRemaining = await GetDaysRemaining(summary);
+
+            Assert.Equal("5", daysRemaining);
+        }
+
+        [Fact]
         public async Task HandleAsync_CalculatesDecisionRequiredDate_WhenNotStored()
         {
             // Arrange
@@ -429,13 +476,17 @@
             Assert.NotEqual(consentedDate, result);
             Assert.NotEqual(objectedDate, result);
             Assert.NotEqual(withdrawnDate, result);
+        public void Dispose()
+        {
+            SystemTime.Unfreeze();
         }
 
         private ImportWorklistSummary CreateImportWorklistSummary(
             DateTime? datePickedUp = null,
             DateTime? acknowledgedDate = null,
             DateTime? decisionRequiredDate = null,
-            DateTimeOffset? lastCommentDate = null)
+            DateTimeOffset? lastCommentDate = null,
+            DateTime? consentedDate = null)
         {
             return ImportWorklistSummary.Load(
                 notificationId,
@@ -445,7 +496,7 @@
                 datePickedUp,
                 new DateTime(2024, 1, 20),
                 acknowledgedDate ?? new DateTime(2024, 1, 25),
-                null,
+                consentedDate,
                 decisionRequiredDate,
                 null,
                 null,
@@ -454,6 +505,37 @@
                 1,
                 "Approved",
                 null);
+        }
+
+        private async Task<string> GetDaysRemaining(ImportWorklistSummary summary)
+        {
+            SystemTime.Freeze(Today);
+
+            var internalUser = new TestableInternalUser
+            {
+                CompetentAuthority = UKCompetentAuthority.England
+            };
+            A.CallTo(() => internalUserRepository.GetByUserId(userId)).Returns(internalUser);
+
+            var queryResult = new ImportWorklistQueryResult
+            {
+                TotalCount = 1,
+                PagedRows = new[] { summary }
+            };
+
+            A.CallTo(() => worklistRepository.GetByCompetentAuthority(
+                A<UKCompetentAuthority>._,
+                A<string>._,
+                A<string>._,
+                A<ImportNotificationStatus[]>._,
+                A<int>._,
+                A<int>._)).Returns(queryResult);
+
+            SetupMocks(summary);
+
+            var result = await handler.HandleAsync(new GetImportWorklist { PageNumber = 1 });
+
+            return result.Results.Single().DaysRemaining;
         }
 
         private void SetupMocks(ImportWorklistSummary summary)

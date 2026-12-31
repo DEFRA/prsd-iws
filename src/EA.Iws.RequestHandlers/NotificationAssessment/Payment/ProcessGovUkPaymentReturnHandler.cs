@@ -1,34 +1,32 @@
 ﻿namespace EA.Iws.RequestHandlers.NotificationAssessment.Payment
 {
-    using Core.Shared;
+    using System;
+    using System.Data.Entity.Infrastructure;
+    using System.Threading.Tasks;
     using DataAccess;
     using Domain.NotificationAssessment;
     using Domain.Security;
     using EA.Iws.Api.Client.GovUkPay;
-    using EA.Iws.Core.NotificationAssessment;
-    using Prsd.Core;
     using Prsd.Core.Mediator;
     using Requests.NotificationAssessment.Payment;
-    using System;
-    using System.Threading.Tasks;
 
     internal class ProcessGovUkPaymentReturnHandler : IRequestHandler<ProcessGovUkPaymentReturn, ProcessGovUkPaymentReturnResult>
     {
         private readonly IGovUkPaySessionRepository paySessionRepository;
         private readonly INotificationApplicationAuthorization authorization;
-        private readonly Transaction transaction;
+        private readonly GovUkPaySessionSettlement settlement;
         private readonly IwsContext context;
         private readonly IPayClient payClient;
 
         public ProcessGovUkPaymentReturnHandler(IGovUkPaySessionRepository paySessionRepository,
             INotificationApplicationAuthorization authorization,
-            Transaction transaction,
+            GovUkPaySessionSettlement settlement,
             IwsContext context,
             IPayClient payClient)
         {
             this.paySessionRepository = paySessionRepository;
             this.authorization = authorization;
-            this.transaction = transaction;
+            this.settlement = settlement;
             this.context = context;
             this.payClient = payClient;
         }
@@ -46,42 +44,48 @@
 
             if (session.InFinalState)
             {
-                return new ProcessGovUkPaymentReturnResult
-                {
-                    NotificationId = session.NotificationId,
-                    Success = session.Status == "success",
-                    PaymentReference = session.PaymentReference
-                };
+                return StoredResult(session);
             }
 
             var payment = await payClient.GetPayment(session.PaymentId);
 
-            session.UpdateStatus(payment.State.Status, payment.State.Finished, SystemTime.UtcNow);
+            var success = await settlement.Settle(session, payment.State.Status, payment.State.Finished, payment.Amount, payment.CreatedDate);
 
-            var success = payment.State.Finished && payment.State.Status == "success";
-
-            if (success)
+            try
             {
-                var transactionData = new NotificationTransactionData
-                {
-                    Date = SystemTime.UtcNow,
-                    NotificationId = session.NotificationId,
-                    Credit = session.Amount,
-                    PaymentMethod = PaymentMethod.GovPay,
-                    ReceiptNumber = session.PaymentReference,
-                    Comments = string.Format("Paid online via GOV.UK Pay. Payment ID: {0}", session.PaymentId)
-                };
-
-                await transaction.Save(new NotificationTransaction(transactionData));
+                await context.SaveChangesAsync();
             }
+            catch (DbUpdateConcurrencyException)
+            {
+                // Another request for the same return URL (a second tab or a refresh) may have settled
+                // this payment first. Nothing from this request was saved, so report what that one stored.
+                await paySessionRepository.Reload(session);
 
-            await context.SaveChangesAsync();
+                if (!session.InFinalState)
+                {
+                    throw;
+                }
+
+                return StoredResult(session);
+            }
 
             return new ProcessGovUkPaymentReturnResult
             {
                 NotificationId = session.NotificationId,
                 Success = success,
-                PaymentReference = session.PaymentReference
+                PaymentReference = session.PaymentReference,
+                Amount = success ? payment.Amount / 100m : session.Amount
+            };
+        }
+
+        private static ProcessGovUkPaymentReturnResult StoredResult(GovUkPaySession session)
+        {
+            return new ProcessGovUkPaymentReturnResult
+            {
+                NotificationId = session.NotificationId,
+                Success = session.Status == "success",
+                PaymentReference = session.PaymentReference,
+                Amount = session.Amount
             };
         }
     }

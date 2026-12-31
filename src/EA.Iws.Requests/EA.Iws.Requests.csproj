@@ -286,7 +286,6 @@
     <Compile Include="NotificationAssessment\Payment\CreateGovUkPaymentResult.cs" />
     <Compile Include="NotificationAssessment\Payment\ProcessGovUkPaymentReturn.cs" />
     <Compile Include="NotificationAssessment\Payment\ProcessGovUkPaymentReturnResult.cs" />
-    <Compile Include="NotificationAssessment\Payment\SaveGovUkPaySession.cs" />
     <Compile Include="NotificationAssessment\RemoveUnderProhibitionStatus.cs" />
     <Compile Include="NotificationAssessment\SetFacilityDetails.cs" />
     <Compile Include="NotificationAssessment\SetImportKeyDatesOfficer.cs" />

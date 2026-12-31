@@ -70,7 +70,14 @@
         <hr class="govuk-section-break govuk-section-break--m govuk-section-break--visible">
         @Html.Action("CardPaymentInformation", new { competentAuthority = Model.CompetentAuthority })
         
-        @if (due > 0)
+        @if (ViewBag.PaymentInProgress == true)
+        {
+            <div class="govuk-inset-text">
+                @Resources.OnlinePaymentInProgress
+            </div>
+        }
+
+        @if (due > 0 && Model.CompetentAuthority == UKCompetentAuthority.England)
         {
             using (Html.BeginForm("PayOnline", "WhatToDoNext", new { id = Model.Id }, FormMethod.Post))
             {
